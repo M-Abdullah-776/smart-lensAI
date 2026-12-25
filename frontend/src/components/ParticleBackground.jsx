@@ -7,6 +7,9 @@ export const ParticleBackground = () => {
 
   useEffect(() => {
     if (!particlesEnabled) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -23,31 +26,24 @@ export const ParticleBackground = () => {
     };
     window.addEventListener('resize', handleResize);
 
-    const primaryRgb = darkMode ? '129, 140, 248' : '79, 70, 229';
-    const accentRgb = darkMode ? '34, 211, 238' : '8, 145, 178';
-    const lineMaxAlpha = darkMode ? 0.14 : 0.11;
-    const dotAlpha = darkMode ? 0.55 : 0.35;
+    const blueRgb = darkMode ? '79, 140, 255' : '59, 123, 246';
+    const violetRgb = darkMode ? '139, 124, 255' : '116, 97, 232';
+    const lineMaxAlpha = darkMode ? 0.13 : 0.085;
+    const dotAlpha = darkMode ? 0.45 : 0.28;
 
-    const particleCount = Math.min(72, Math.floor(window.innerWidth / 20));
+    const particleCount = Math.min(54, Math.floor(window.innerWidth / 28));
     const particles = [];
 
     for (let i = 0; i < particleCount; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        radius: Math.random() * 1.4 + 0.8,
-        rgb: Math.random() > 0.45 ? primaryRgb : accentRgb,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.28,
+        radius: Math.random() * 1.3 + 0.7,
+        rgb: Math.random() > 0.45 ? blueRgb : violetRgb,
       });
     }
-
-    let mouse = { x: -1000, y: -1000 };
-    const handleMouseMove = (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    };
-    window.addEventListener('mousemove', handleMouseMove);
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
@@ -58,11 +54,11 @@ export const ParticleBackground = () => {
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
 
-          if (dist < 120) {
+          if (dist < 130) {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(${primaryRgb}, ${lineMaxAlpha * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(${blueRgb}, ${lineMaxAlpha * (1 - dist / 130)})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }
@@ -78,14 +74,6 @@ export const ParticleBackground = () => {
         if (p.y < 0) p.y = height;
         if (p.y > height) p.y = 0;
 
-        const mdx = p.x - mouse.x;
-        const mdy = p.y - mouse.y;
-        const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-        if (mdist < 100 && mdist > 0) {
-          p.x += (mdx / mdist) * 1.1;
-          p.y += (mdy / mdist) * 1.1;
-        }
-
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${p.rgb}, ${dotAlpha})`;
@@ -99,7 +87,6 @@ export const ParticleBackground = () => {
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      window.removeEventListener('mousemove', handleMouseMove);
       cancelAnimationFrame(animationFrameId);
     };
   }, [particlesEnabled, darkMode]);
@@ -109,7 +96,8 @@ export const ParticleBackground = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-75"
+      aria-hidden="true"
+      className="fixed inset-0 pointer-events-none z-0 opacity-70"
     />
   );
 };

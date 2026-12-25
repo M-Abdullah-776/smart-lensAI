@@ -4,14 +4,14 @@ import { AlertCircle } from 'lucide-react';
 export const AiDisclaimer = ({ resume = false }) => {
   return (
     <div className="flex flex-col sm:flex-row flex-wrap gap-2 my-3">
-      <div className="flex items-center gap-1.5 text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 dark:text-amber-300 dark:bg-amber-500/10 dark:border-amber-500/25 px-3 py-1.5 rounded-lg w-fit">
+      <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-800 bg-amber-50/90 border border-amber-200/90 dark:text-amber-300 dark:bg-amber-500/15 dark:border-amber-500/25 px-3 py-1.5 rounded-xl w-fit">
         <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 text-amber-600 dark:text-amber-400" />
-        <span>AI-generated, may not be 100% accurate.</span>
+        <span>AI-generated output — verify critical details independently.</span>
       </div>
       {resume && (
-        <div className="flex items-center gap-1.5 text-xs font-medium text-sky-800 bg-sky-50 border border-sky-200 dark:text-sky-300 dark:bg-sky-500/10 dark:border-sky-500/25 px-3 py-1.5 rounded-lg w-fit">
-          <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 text-sky-600 dark:text-sky-400" />
-          <span>Suggestions only, no guarantee of interview selection.</span>
+        <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-800 bg-blue-50/90 border border-blue-200/90 dark:text-blue-200 dark:bg-[#4F8CFF]/15 dark:border-[#4F8CFF]/25 px-3 py-1.5 rounded-xl w-fit">
+          <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 text-[#3B7BF6] dark:text-[#4F8CFF]" />
+          <span>Advisory diagnostics only — no guarantee of interview selection.</span>
         </div>
       )}
     </div>

@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
-import { Navbar } from '../components/Navbar';
-import { Sidebar } from '../components/Sidebar';
+import { AppShell } from '../components/layout/AppShell';
+import { PageHeader } from '../components/layout/PageHeader';
 import { ResultCard } from '../components/ResultCard';
+import { GlassCard } from '../components/ui/GlassCard';
+import { Button } from '../components/ui/Button';
+import { Alert } from '../components/ui/Alert';
+import { Badge } from '../components/ui/Badge';
 import api from '../services/api';
 import {
   Globe,
   Search,
-  Loader2,
   RefreshCw,
-  AlertTriangle,
   CheckCircle,
   ExternalLink,
   ShieldAlert
@@ -53,178 +55,145 @@ export const UrlAnalyzer = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Navbar />
+    <AppShell maxWidth="max-w-5xl">
+      <PageHeader
+        icon={<Globe className="w-5 h-5" />}
+        tone="cyan"
+        title="URL Content Analyzer"
+        description="Extract readable text from any public website, strip ads and clutter, and synthesize executive briefs."
+        right={
+          result && (
+            <Button variant="secondary" size="sm" onClick={handleReset}>
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Analyze Another</span>
+            </Button>
+          )
+        }
+      />
 
-      <div className="flex-grow flex">
-        <Sidebar />
-
-        <main className="flex-1 p-6 lg:p-8 max-w-5xl mx-auto w-full">
-          <div className="flex items-center gap-3.5 mb-6">
-            <div className="w-11 h-11 rounded-xl bg-cyan-50 border border-cyan-200/80 text-cyan-600 dark:bg-cyan-500/15 dark:border-cyan-500/25 dark:text-cyan-400 flex items-center justify-center">
-              <Globe className="w-5 h-5" />
-            </div>
+      {!result ? (
+        <GlassCard variant="elevated" padding="p-6 sm:p-8" className="rounded-3xl">
+          <form onSubmit={handleAnalyze} className="space-y-5">
             <div>
-              <h1 className="text-2xl font-extrabold font-display text-slate-900 dark:text-white">
-                URL Content Analyzer
-              </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Extract readable text from any public website, strip ads & clutter, and synthesize executive briefs.
-              </p>
+              <label htmlFor="target-url" className="block text-xs font-semibold text-ink-secondary mb-2">
+                Webpage or Article URL
+              </label>
+              <div className="relative">
+                <Search className="w-4 h-4 text-ink-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  id="target-url"
+                  type="url"
+                  value={url}
+                  onChange={(e) => setUrl(e.target.value)}
+                  placeholder="https://example.com/article-name"
+                  required
+                  className="w-full glass-input rounded-xl pl-11 pr-4 py-3 text-sm"
+                />
+              </div>
+              <div className="flex items-center gap-2 mt-2 text-[11px] text-ink-muted">
+                <ShieldAlert className="w-3.5 h-3.5 text-[#3B7BF6] dark:text-[#4F8CFF] flex-shrink-0" />
+                <span>Protected by server-side SSRF validation (internal/private IPs strictly blocked).</span>
+              </div>
             </div>
+
+            {error && <Alert variant="error">{error}</Alert>}
+
+            <Button type="submit" loading={loading} disabled={!url} size="lg" className="w-full">
+              <span>{loading ? 'Fetching Live Page & Analyzing...' : 'Analyze Webpage'}</span>
+            </Button>
+          </form>
+        </GlassCard>
+      ) : (
+        <div className="space-y-6">
+          {/* WEBPAGE METADATA BAR */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <GlassCard padding="p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">HTTP Status</p>
+              <p className="text-base font-extrabold text-emerald-600 dark:text-emerald-400 font-display mt-1">
+                {result.status_code} OK
+              </p>
+            </GlassCard>
+            <GlassCard padding="p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Word Count</p>
+              <p className="text-base font-extrabold text-ink font-display mt-1 tabular-nums">
+                {result.word_count.toLocaleString()} words
+              </p>
+            </GlassCard>
+            <GlassCard padding="p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Reading Time</p>
+              <p className="text-base font-extrabold text-[#3B7BF6] dark:text-[#4F8CFF] font-display mt-1">
+                ~{result.reading_time_minutes} min
+              </p>
+            </GlassCard>
+            <GlassCard padding="p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Domain</p>
+              <p className="text-xs font-bold text-ink mt-1.5 truncate">{result.domain}</p>
+            </GlassCard>
           </div>
 
-          {!result ? (
-            <div className="glass-panel p-6 sm:p-8 rounded-2xl space-y-6">
-              <form onSubmit={handleAnalyze} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                    Webpage or Article URL
-                  </label>
-                  <div className="relative">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="url"
-                      value={url}
-                      onChange={(e) => setUrl(e.target.value)}
-                      placeholder="https://example.com/article-name"
-                      required
-                      className="w-full glass-input rounded-xl pl-11 pr-4 py-3 text-sm"
-                    />
-                  </div>
-                  <div className="flex items-center gap-2 mt-2 text-[11px] text-slate-500 dark:text-slate-400">
-                    <ShieldAlert className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 flex-shrink-0" />
-                    <span>Protected by server-side SSRF validation (internal/private IPs strictly blocked).</span>
-                  </div>
-                </div>
-
-                {error && (
-                  <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-500/10 dark:border-rose-500/25 dark:text-rose-300 text-xs flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-                    <span>{error}</span>
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={loading || !url}
-                  className="w-full py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-500 dark:hover:bg-cyan-600 text-white font-semibold text-sm shadow-sm hover:shadow-md shadow-cyan-600/20 flex items-center justify-center gap-2 transition-all disabled:opacity-50"
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Fetching Live Page & Analyzing...</span>
-                    </>
-                  ) : (
-                    <span>Analyze Webpage</span>
-                  )}
-                </button>
-              </form>
-            </div>
-          ) : (
+          <ResultCard title={`Page Synthesis: ${result.title}`} rawContent={result.summary}>
             <div className="space-y-6">
-              {/* WEBPAGE METADATA BAR */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="glass-panel p-4 rounded-xl">
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">HTTP Status</p>
-                  <p className="text-base font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
-                    {result.status_code} OK
-                  </p>
-                </div>
-                <div className="glass-panel p-4 rounded-xl">
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Word Count</p>
-                  <p className="text-base font-bold text-slate-900 dark:text-white mt-0.5">
-                    {result.word_count.toLocaleString()} words
-                  </p>
-                </div>
-                <div className="glass-panel p-4 rounded-xl">
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Reading Time</p>
-                  <p className="text-base font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">
-                    ~{result.reading_time_minutes} min read
-                  </p>
-                </div>
-                <div className="glass-panel p-4 rounded-xl">
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Domain Source</p>
-                  <p className="text-xs font-semibold text-slate-800 dark:text-slate-200 mt-1 truncate">
-                    {result.domain}
-                  </p>
-                </div>
+              <div className="pb-4 border-b border-line">
+                <h3 className="text-base font-bold text-ink font-display">{result.title}</h3>
+                <a
+                  href={result.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-[#3B7BF6] hover:text-[#2B66D9] dark:text-[#4F8CFF] dark:hover:text-[#8BB4FF] inline-flex items-center gap-1 mt-1 font-mono max-w-full"
+                >
+                  <span className="truncate max-w-md">{result.url}</span>
+                  <ExternalLink className="w-3 h-3 flex-shrink-0" />
+                </a>
               </div>
 
-              <ResultCard title={`Page Synthesis: ${result.title}`} rawContent={result.summary}>
-                <div className="space-y-6">
-                  <div className="pb-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                    <div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-white font-display">
-                        {result.title}
-                      </h3>
-                      <a
-                        href={result.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300 flex items-center gap-1 mt-1 font-mono"
-                      >
-                        <span className="truncate max-w-md">{result.url}</span>
-                        <ExternalLink className="w-3 h-3 flex-shrink-0" />
-                      </a>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-                      Synthesized Summary
-                    </h4>
-                    <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">
-                      {result.summary}
-                    </p>
-                  </div>
-
-                  {result.key_points && result.key_points.length > 0 && (
-                    <div>
-                      <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
-                        Key Points & Takeaways
-                      </h4>
-                      <ul className="space-y-2">
-                        {result.key_points.map((pt, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-200">
-                            <CheckCircle className="w-4 h-4 text-cyan-600 dark:text-cyan-400 flex-shrink-0 mt-0.5" />
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {result.main_topics && result.main_topics.length > 0 && (
-                    <div>
-                      <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-                        Identified Topics
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {result.main_topics.map((t, idx) => (
-                          <span
-                            key={idx}
-                            className="px-2.5 py-1 rounded-lg bg-cyan-50 border border-cyan-200 text-xs font-medium text-cyan-800 dark:bg-cyan-500/15 dark:border-cyan-500/25 dark:text-cyan-300"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </ResultCard>
-
-              <div className="flex justify-end">
-                <button type="button" onClick={handleReset} className="btn-secondary px-5 py-2.5 text-xs">
-                  <RefreshCw className="w-3.5 h-3.5" />
-                  <span>Analyze Another URL</span>
-                </button>
+              <div>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">
+                  Synthesized Summary
+                </h4>
+                <p className="text-sm text-ink-secondary leading-relaxed whitespace-pre-line">
+                  {result.summary}
+                </p>
               </div>
+
+              {result.key_points && result.key_points.length > 0 && (
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-2.5">
+                    Key Points &amp; Takeaways
+                  </h4>
+                  <ul className="space-y-2.5">
+                    {result.key_points.map((pt, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink-secondary">
+                        <CheckCircle className="w-4 h-4 text-cyan-600 dark:text-cyan-400 flex-shrink-0 mt-0.5" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {result.main_topics && result.main_topics.length > 0 && (
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-2.5">
+                    Identified Topics
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {result.main_topics.map((t, idx) => (
+                      <Badge key={idx} tone="cyan">{t}</Badge>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
-          )}
-        </main>
-      </div>
-    </div>
+          </ResultCard>
+
+          <div className="flex justify-end">
+            <Button variant="secondary" size="sm" onClick={handleReset}>
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Analyze Another URL</span>
+            </Button>
+          </div>
+        </div>
+      )}
+    </AppShell>
   );
 };

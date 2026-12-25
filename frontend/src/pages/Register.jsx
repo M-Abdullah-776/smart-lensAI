@@ -2,8 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { ParticleBackground } from '../components/ParticleBackground';
+import { GlassCard } from '../components/ui/GlassCard';
+import { Button } from '../components/ui/Button';
+import { Alert } from '../components/ui/Alert';
 import api from '../services/api';
-import { User, Mail, Lock, Eye, EyeOff, CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
+import { User, Mail, Lock, Eye, EyeOff, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const Register = () => {
   const [fullName, setFullName] = useState('');
@@ -46,7 +49,7 @@ export const Register = () => {
 
   const strength = getPasswordStrength(password);
   const strengthLabels = ['Too weak', 'Fair', 'Good', 'Strong'];
-  const strengthColors = ['bg-rose-500', 'bg-amber-500', 'bg-indigo-500', 'bg-emerald-500'];
+  const strengthColors = ['bg-rose-500', 'bg-amber-500', 'bg-[#4F8CFF]', 'bg-emerald-500'];
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -99,83 +102,55 @@ export const Register = () => {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-background">
+    <div className="relative min-h-screen flex flex-col bg-canvas text-ink">
       <ParticleBackground />
       <Navbar />
 
       <div className="relative z-10 flex-grow flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-lg glass-panel p-8 rounded-3xl">
+        <GlassCard variant="elevated" padding="p-7 sm:p-9" className="w-full max-w-lg rounded-3xl page-enter">
           <div className="text-center mb-6">
-            <h2 className="text-2xl font-extrabold font-display text-slate-900 dark:text-white">
-              Create Your Account
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Unlock real-time AI content analysis
+            <h1 className="text-2xl font-extrabold font-display text-ink">Create Your Account</h1>
+            <p className="text-xs sm:text-sm text-ink-muted mt-1">
+              Unlock all five SmartLens AI analysis engines
             </p>
           </div>
 
           {/* 3-STEP PROGRESS INDICATOR */}
           <div className="flex items-center justify-between mb-7 px-2">
-            <div className="flex items-center gap-2">
-              <div
-                className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center transition-colors ${
-                  fullName && email
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-                }`}
-              >
-                1
-              </div>
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-300 hidden sm:inline">
-                Identity
-              </span>
-            </div>
-            <div className="flex-1 h-0.5 mx-2 bg-slate-200 dark:bg-slate-800" />
-            <div className="flex items-center gap-2">
-              <div
-                className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center transition-colors ${
-                  password && confirmPassword
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-                }`}
-              >
-                2
-              </div>
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-300 hidden sm:inline">
-                Security
-              </span>
-            </div>
-            <div className="flex-1 h-0.5 mx-2 bg-slate-200 dark:bg-slate-800" />
-            <div className="flex items-center gap-2">
-              <div
-                className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center transition-colors ${
-                  termsAccepted
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-                }`}
-              >
-                3
-              </div>
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-300 hidden sm:inline">
-                Verify
-              </span>
-            </div>
+            {[
+              { num: 1, label: 'Identity', active: Boolean(fullName && email) },
+              { num: 2, label: 'Security', active: Boolean(password && confirmPassword) },
+              { num: 3, label: 'Confirm', active: termsAccepted },
+            ].map((step, i) => (
+              <React.Fragment key={step.num}>
+                <div className="flex items-center gap-2">
+                  <div
+                    className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center transition-colors ${
+                      step.active
+                        ? 'bg-gradient-to-r from-[#4F8CFF] to-[#8B7CFF] text-white shadow-glass-sm'
+                        : 'bg-surface-secondary text-ink-muted border border-line dark:bg-white/5'
+                    }`}
+                  >
+                    {step.num}
+                  </div>
+                  <span className="text-xs font-semibold text-ink-secondary hidden sm:inline">
+                    {step.label}
+                  </span>
+                </div>
+                {i < 2 && <div className="flex-1 h-px mx-3 bg-line" />}
+              </React.Fragment>
+            ))}
           </div>
 
-          {error && (
-            <div className="mb-6 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-500/10 dark:border-rose-500/25 dark:text-rose-300 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 flex-shrink-0" />
-              <span>{error}</span>
-            </div>
-          )}
+          {error && <Alert variant="error" className="mb-5">{error}</Alert>}
 
           {successMessage ? (
             <div className="text-center py-6">
-              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
+              <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Account Created!</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-300 mb-6 max-w-sm mx-auto">{successMessage}</p>
+              <h2 className="text-lg font-bold text-ink mb-2 font-display">Account Created!</h2>
+              <p className="text-sm text-ink-secondary mb-6 max-w-sm mx-auto">{successMessage}</p>
               <Link to="/login" className="btn-primary px-6 py-2.5 text-sm">
                 <span>Proceed to Sign In</span>
                 <ArrowRight className="w-4 h-4" />
@@ -183,17 +158,15 @@ export const Register = () => {
             </div>
           ) : (
             <>
-              {/* GOOGLE SIGN UP */}
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                size="md"
+                loading={oauthLoading}
                 onClick={handleGoogleSignUp}
-                disabled={oauthLoading}
-                className="btn-secondary w-full py-2.5 px-4 text-xs mb-5"
+                className="w-full mb-5 text-xs sm:text-sm"
               >
-                {oauthLoading ? (
-                  <div className="w-4 h-4 border-2 border-slate-300 border-t-indigo-600 dark:border-slate-600 dark:border-t-white rounded-full animate-spin" />
-                ) : (
-                  <svg className="w-4 h-4" viewBox="0 0 24 24">
+                {!oauthLoading && (
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                     <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
                     <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
@@ -201,28 +174,29 @@ export const Register = () => {
                   </svg>
                 )}
                 <span>Continue with Google</span>
-              </button>
+              </Button>
 
               <div className="relative flex items-center justify-center my-5">
-                <div className="border-t border-slate-200 dark:border-slate-700/80 w-full" />
-                <span className="px-3 text-[11px] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider whitespace-nowrap">
+                <div className="border-t border-line w-full" />
+                <span className="px-3 text-[11px] font-semibold text-ink-muted uppercase tracking-wider whitespace-nowrap">
                   or register with email
                 </span>
-                <div className="border-t border-slate-200 dark:border-slate-700/80 w-full" />
+                <div className="border-t border-line w-full" />
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="reg-name" className="block text-xs font-semibold text-ink-secondary mb-1.5">
                     Full Name
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <User className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
+                      id="reg-name"
                       type="text"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Muhammad Zubair"
+                      placeholder="Alex Morgan"
                       required
                       className="w-full glass-input rounded-xl pl-10 pr-4 py-2.5 text-sm"
                     />
@@ -230,12 +204,13 @@ export const Register = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="reg-email" className="block text-xs font-semibold text-ink-secondary mb-1.5">
                     Email Address
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Mail className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
+                      id="reg-email"
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -246,25 +221,27 @@ export const Register = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="reg-password" className="block text-xs font-semibold text-ink-secondary mb-1.5">
                       Password
                     </label>
                     <div className="relative">
-                      <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Lock className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
+                        id="reg-password"
                         type={showPassword ? 'text' : 'password'}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        placeholder="Min 8 letters & numbers"
+                        placeholder="Min 8 chars"
                         required
                         className="w-full glass-input rounded-xl pl-10 pr-9 py-2.5 text-sm"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-ink-muted hover:text-ink"
                       >
                         {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                       </button>
@@ -272,12 +249,13 @@ export const Register = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="reg-confirm" className="block text-xs font-semibold text-ink-secondary mb-1.5">
                       Confirm Password
                     </label>
                     <div className="relative">
-                      <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Lock className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
+                        id="reg-confirm"
                         type={showPassword ? 'text' : 'password'}
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
@@ -291,13 +269,13 @@ export const Register = () => {
 
                 {password && (
                   <div className="space-y-1.5 pt-1">
-                    <div className="flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                    <div className="flex justify-between text-[11px] text-ink-muted">
                       <span>Password Strength</span>
-                      <span className="font-semibold text-slate-800 dark:text-slate-200">
+                      <span className="font-semibold text-ink">
                         {strengthLabels[Math.min(strength, 3)]}
                       </span>
                     </div>
-                    <div className="flex gap-1 h-1.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div className="h-1.5 w-full bg-surface-secondary dark:bg-white/10 rounded-full overflow-hidden">
                       <div
                         className={`h-full ${strengthColors[Math.min(strength, 3)]} transition-all duration-300`}
                         style={{ width: `${(strength / 4) * 100}%` }}
@@ -306,47 +284,37 @@ export const Register = () => {
                   </div>
                 )}
 
-                <div className="flex items-start gap-2.5 pt-2">
+                <div className="flex items-start gap-2.5 pt-1">
                   <input
                     type="checkbox"
                     id="terms"
                     checked={termsAccepted}
                     onChange={(e) => setTermsAccepted(e.target.checked)}
-                    className="mt-0.5 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                    className="mt-0.5 rounded border-line-strong text-[#4F8CFF] focus:ring-[#4F8CFF] cursor-pointer"
                   />
-                  <label htmlFor="terms" className="text-xs text-slate-600 dark:text-slate-400 cursor-pointer leading-snug">
+                  <label htmlFor="terms" className="text-xs text-ink-secondary cursor-pointer leading-snug">
                     I agree to the Terms of Service and acknowledge that analytical outputs are AI-generated suggestions.
                   </label>
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="btn-primary w-full mt-4 py-3 text-sm"
-                >
-                  {loading ? (
-                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  ) : (
-                    <>
-                      <span>Create Free Account</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
+                <Button type="submit" loading={loading} size="md" className="w-full mt-2">
+                  <span>Create Free Account</span>
+                  {!loading && <ArrowRight className="w-4 h-4" />}
+                </Button>
               </form>
             </>
           )}
 
-          <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-6 text-center text-xs text-ink-muted">
             Already registered?{' '}
             <Link
               to="/login"
-              className="font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+              className="font-semibold text-[#3B7BF6] hover:text-[#2B66D9] dark:text-[#4F8CFF] dark:hover:text-[#8BB4FF]"
             >
               Sign in instead
             </Link>
           </p>
-        </div>
+        </GlassCard>
       </div>
     </div>
   );

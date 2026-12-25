@@ -1,17 +1,27 @@
 import React, { useEffect, useState } from 'react';
-import { Navbar } from '../components/Navbar';
-import { Sidebar } from '../components/Sidebar';
+import { Link } from 'react-router-dom';
+import { AppShell } from '../components/layout/AppShell';
+import { PageHeader } from '../components/layout/PageHeader';
+import { GlassCard } from '../components/ui/GlassCard';
+import { Button } from '../components/ui/Button';
+import { Alert } from '../components/ui/Alert';
+import { Badge } from '../components/ui/Badge';
+import { LoadingState } from '../components/ui/LoadingState';
+import { EmptyState } from '../components/ui/EmptyState';
+import { Modal } from '../components/ui/Modal';
 import api from '../services/api';
 import {
   History as HistoryIcon,
   Trash2,
-  X,
   FileText,
   Youtube,
   MessageSquare,
   FileCheck2,
   Globe,
-  Filter
+  Filter,
+  Copy,
+  Check,
+  Download
 } from 'lucide-react';
 
 export const History = () => {
@@ -21,6 +31,7 @@ export const History = () => {
   const [toolFilter, setToolFilter] = useState('');
   const [loading, setLoading] = useState(true);
   const [activeItem, setActiveItem] = useState(null);
+  const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
 
   const fetchHistory = async () => {
@@ -64,180 +75,227 @@ export const History = () => {
     }
   };
 
-  const getToolIcon = (tool) => {
+  const getToolMeta = (tool) => {
     switch (tool) {
       case 'document':
-        return <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400" />;
+        return { icon: <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400" />, label: 'Document', tone: 'blue' };
       case 'youtube':
-        return <Youtube className="w-4 h-4 text-rose-600 dark:text-rose-400" />;
+        return { icon: <Youtube className="w-4 h-4 text-rose-600 dark:text-rose-400" />, label: 'YouTube', tone: 'rose' };
       case 'pdf_qa':
-        return <MessageSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />;
+        return { icon: <MessageSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />, label: 'PDF Q&A', tone: 'emerald' };
       case 'resume':
-        return <FileCheck2 className="w-4 h-4 text-amber-600 dark:text-amber-400" />;
+        return { icon: <FileCheck2 className="w-4 h-4 text-amber-600 dark:text-amber-400" />, label: 'Resume', tone: 'amber' };
       case 'url':
-        return <Globe className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />;
+        return { icon: <Globe className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />, label: 'URL', tone: 'cyan' };
       default:
-        return <HistoryIcon className="w-4 h-4 text-slate-500 dark:text-slate-400" />;
+        return { icon: <HistoryIcon className="w-4 h-4 text-ink-muted" />, label: tool, tone: 'neutral' };
     }
   };
 
+  const getActiveText = (item) =>
+    item?.result?.summary ||
+    item?.result?.answer ||
+    JSON.stringify(item?.result, null, 2);
+
+  const handleCopyActive = () => {
+    if (!activeItem) return;
+    navigator.clipboard.writeText(getActiveText(activeItem));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleDownloadActive = () => {
+    if (!activeItem) return;
+    const blob = new Blob([getActiveText(activeItem)], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${(activeItem.input_name || 'analysis').toLowerCase().replace(/[^a-z0-9]/g, '_')}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Navbar />
+    <AppShell>
+      <PageHeader
+        icon={<HistoryIcon className="w-5 h-5" />}
+        tone="blue"
+        title="Analysis History"
+        description={`Review, inspect, and export your past analyses${total ? ` (${total} total)` : ''}.`}
+        right={
+          items.length > 0 && (
+            <Button variant="danger" size="sm" onClick={handleClearAll}>
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Clear All</span>
+            </Button>
+          )
+        }
+      />
 
-      <div className="flex-grow flex">
-        <Sidebar />
+      {/* FILTER BAR */}
+      <div className="flex flex-wrap items-center gap-2 mb-6">
+        <Filter className="w-4 h-4 text-ink-muted flex-shrink-0" />
+        {[
+          { key: '', label: 'All Tools' },
+          { key: 'document', label: 'Document' },
+          { key: 'youtube', label: 'YouTube' },
+          { key: 'pdf_qa', label: 'PDF Q&A' },
+          { key: 'resume', label: 'Resume' },
+          { key: 'url', label: 'URL' },
+        ].map(({ key, label }) => (
+          <button
+            type="button"
+            key={key}
+            onClick={() => {
+              setToolFilter(key);
+              setPage(1);
+            }}
+            className={`text-xs px-3.5 py-2 rounded-xl font-semibold transition-all border ${
+              toolFilter === key
+                ? 'bg-gradient-to-r from-[#4F8CFF] to-[#6D6BFF] text-white border-transparent shadow-brand'
+                : 'glass-panel text-ink-secondary hover:text-ink'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
-        <main className="flex-1 p-6 lg:p-8 max-w-6xl mx-auto w-full">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-200/80 text-indigo-600 dark:bg-indigo-500/15 dark:border-indigo-500/25 dark:text-indigo-400 flex items-center justify-center">
-                <HistoryIcon className="w-5 h-5" />
-              </div>
-              <div>
-                <h1 className="text-2xl font-extrabold font-display text-slate-900 dark:text-white">
-                  Analysis History
-                </h1>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Review and export your past summaries, answers, and evaluations.
-                </p>
-              </div>
-            </div>
+      {error && <Alert variant="error" className="mb-5">{error}</Alert>}
 
-            {items.length > 0 && (
-              <button
-                type="button"
-                onClick={handleClearAll}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 dark:bg-rose-500/15 dark:hover:bg-rose-500/25 dark:text-rose-300 dark:border-rose-500/25 text-xs font-semibold transition-all self-start sm:self-auto"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-                <span>Clear All History</span>
-              </button>
-            )}
-          </div>
-
-          {/* FILTER BAR */}
-          <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-2">
-            <Filter className="w-4 h-4 text-slate-400 dark:text-slate-500 flex-shrink-0" />
-            {['', 'document', 'youtube', 'pdf_qa', 'resume', 'url'].map((t) => (
-              <button
-                type="button"
-                key={t}
-                onClick={() => {
-                  setToolFilter(t);
-                  setPage(1);
-                }}
-                className={`text-xs px-3.5 py-1.5 rounded-xl capitalize font-semibold transition-all flex-shrink-0 ${
-                  toolFilter === t
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 dark:bg-slate-800/70 dark:border-slate-700 dark:text-slate-400 dark:hover:text-white'
-                }`}
-              >
-                {t ? t.replace('_', ' ') : 'All Tools'}
-              </button>
-            ))}
-          </div>
-
-          {error && (
-            <div className="mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-500/10 dark:border-rose-500/25 dark:text-rose-300 text-xs">
-              {error}
-            </div>
-          )}
-
-          {loading ? (
-            <div className="glass-panel rounded-2xl p-12 text-center text-xs text-slate-500 dark:text-slate-400">
-              Loading your history...
-            </div>
-          ) : items.length === 0 ? (
-            <div className="glass-panel rounded-2xl p-12 text-center">
-              <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">No records found</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                {toolFilter ? `No history entries for ${toolFilter}.` : 'Your analysis archive is currently empty.'}
-              </p>
-            </div>
-          ) : (
-            <div className="glass-panel rounded-2xl overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px]">
-                    <tr>
-                      <th className="px-5 py-3.5 font-semibold">Tool</th>
-                      <th className="px-5 py-3.5 font-semibold">Input Target</th>
-                      <th className="px-5 py-3.5 font-semibold hidden sm:table-cell">Date</th>
-                      <th className="px-5 py-3.5 font-semibold text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
-                    {items.map((r) => (
-                      <tr key={r.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="px-5 py-3.5 flex items-center gap-2 font-semibold capitalize">
-                          {getToolIcon(r.tool)}
-                          <span>{r.tool.replace('_', ' ')}</span>
+      <GlassCard padding="p-0" className="overflow-hidden">
+        {loading ? (
+          <LoadingState label="Loading analysis archive..." rows={5} />
+        ) : items.length === 0 ? (
+          <EmptyState
+            icon={<HistoryIcon className="w-5 h-5" />}
+            title="No records found"
+            description={
+              toolFilter
+                ? `No saved analyses found for ${toolFilter.replace('_', ' ')}.`
+                : 'Your analysis archive is empty. Run any tool to start building your history.'
+            }
+            action={
+              <Link to="/dashboard" className="btn-primary text-xs px-4 py-2">
+                Open Workspace
+              </Link>
+            }
+          />
+        ) : (
+          <>
+            {/* DESKTOP TABLE */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-surface-secondary/75 dark:bg-[#0B1020]/55 border-b border-line text-ink-muted uppercase tracking-wider text-[10px]">
+                  <tr>
+                    <th className="px-5 py-3.5 font-bold">Engine</th>
+                    <th className="px-5 py-3.5 font-bold">Input Target</th>
+                    <th className="px-5 py-3.5 font-bold">Date</th>
+                    <th className="px-5 py-3.5 font-bold text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {items.map((r) => {
+                    const meta = getToolMeta(r.tool);
+                    return (
+                      <tr
+                        key={r.id}
+                        className="hover:bg-surface-secondary/50 dark:hover:bg-white/[0.03] transition-colors"
+                      >
+                        <td className="px-5 py-3.5">
+                          <Badge tone={meta.tone}>
+                            {meta.icon}
+                            <span>{meta.label}</span>
+                          </Badge>
                         </td>
-                        <td className="px-5 py-3.5 font-semibold text-slate-900 dark:text-slate-100 max-w-xs truncate">
+                        <td className="px-5 py-3.5 font-semibold text-ink max-w-xs truncate">
                           {r.input_name}
                         </td>
-                        <td className="px-5 py-3.5 text-slate-500 dark:text-slate-400 hidden sm:table-cell">
+                        <td className="px-5 py-3.5 text-ink-muted whitespace-nowrap">
                           {new Date(r.created_at).toLocaleDateString()} at{' '}
                           {new Date(r.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </td>
-                        <td className="px-5 py-3.5 text-right space-x-2">
-                          <button
-                            type="button"
-                            onClick={() => setActiveItem(r)}
-                            className="px-3 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 dark:text-indigo-300 dark:border-indigo-500/25 font-semibold transition-colors"
-                            title="View Details"
-                          >
+                        <td className="px-5 py-3.5 text-right whitespace-nowrap space-x-2">
+                          <Button variant="secondary" size="sm" onClick={() => setActiveItem(r)}>
                             View
-                          </button>
+                          </Button>
                           <button
                             type="button"
                             onClick={() => handleDelete(r.id)}
-                            className="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 dark:hover:bg-rose-500/20 dark:hover:text-rose-400 transition-colors"
+                            className="p-2 rounded-xl hover:bg-rose-50 text-ink-muted hover:text-rose-600 dark:hover:bg-rose-500/20 dark:hover:text-rose-400 transition-colors align-middle"
                             title="Delete Record"
+                            aria-label="Delete Record"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="w-4 h-4" />
                           </button>
                         </td>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
-          )}
 
-          {/* INSPECTION MODAL */}
-          {activeItem && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-              <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-                <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5 truncate">
-                    {getToolIcon(activeItem.tool)}
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white truncate font-display">
-                      {activeItem.input_name}
-                    </h3>
+            {/* MOBILE / TABLET CARD LIST */}
+            <div className="md:hidden divide-y divide-line">
+              {items.map((r) => {
+                const meta = getToolMeta(r.tool);
+                return (
+                  <div key={r.id} className="p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <Badge tone={meta.tone}>
+                        {meta.icon}
+                        <span>{meta.label}</span>
+                      </Badge>
+                      <span className="text-[11px] text-ink-muted">
+                        {new Date(r.created_at).toLocaleDateString()}
+                      </span>
+                    </div>
+                    <p className="text-sm font-bold text-ink break-words">{r.input_name}</p>
+                    <div className="flex items-center gap-2 pt-1">
+                      <Button variant="secondary" size="sm" onClick={() => setActiveItem(r)} className="flex-1">
+                        Inspect Output
+                      </Button>
+                      <Button variant="danger" size="sm" onClick={() => handleDelete(r.id)} aria-label="Delete">
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </Button>
+                    </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setActiveItem(null)}
-                    className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-900 dark:hover:bg-slate-800 dark:text-slate-400 dark:hover:text-white transition-colors"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-                <div className="p-6 overflow-y-auto space-y-4 text-xs text-slate-700 dark:text-slate-200">
-                  <div className="bg-slate-50 dark:bg-slate-950/70 p-4 rounded-xl border border-slate-200 dark:border-slate-800 font-mono whitespace-pre-wrap max-h-96 overflow-y-auto leading-relaxed">
-                    {activeItem.result?.summary ||
-                      activeItem.result?.answer ||
-                      JSON.stringify(activeItem.result, null, 2)}
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
-          )}
-        </main>
-      </div>
-    </div>
+          </>
+        )}
+      </GlassCard>
+
+      {/* ACCESSIBLE INSPECTION MODAL */}
+      <Modal
+        open={Boolean(activeItem)}
+        onClose={() => {
+          setActiveItem(null);
+          setCopied(false);
+        }}
+        title={activeItem?.input_name || 'Analysis Details'}
+        icon={activeItem ? getToolMeta(activeItem.tool).icon : null}
+        actions={
+          <>
+            <Button variant="secondary" size="sm" onClick={handleCopyActive}>
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">{copied ? 'Copied' : 'Copy'}</span>
+            </Button>
+            <Button variant="secondary" size="sm" onClick={handleDownloadActive}>
+              <Download className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Export</span>
+            </Button>
+          </>
+        }
+      >
+        {activeItem && (
+          <div className="glass-subtle p-4 rounded-2xl font-mono text-xs text-ink-secondary whitespace-pre-wrap leading-relaxed max-h-[60vh] overflow-y-auto">
+            {getActiveText(activeItem)}
+          </div>
+        )}
+      </Modal>
+    </AppShell>
   );
 };

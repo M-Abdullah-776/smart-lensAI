@@ -4,7 +4,11 @@ import { useAuthStore } from '../stores/authStore';
 import api from '../services/api';
 import { ParticleBackground } from '../components/ParticleBackground';
 import { Navbar } from '../components/Navbar';
-import { Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle, Search } from 'lucide-react';
+import { BrandLogo } from '../components/ui/BrandLogo';
+import { GlassCard } from '../components/ui/GlassCard';
+import { Button } from '../components/ui/Button';
+import { Alert } from '../components/ui/Alert';
+import { Mail, Lock, Eye, EyeOff, ArrowRight } from 'lucide-react';
 
 export const Login = () => {
   const [email, setEmail] = useState('');
@@ -83,38 +87,33 @@ export const Login = () => {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-background">
+    <div className="relative min-h-screen flex flex-col bg-canvas text-ink">
       <ParticleBackground />
       <Navbar />
 
       <div className="relative z-10 flex-grow flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md glass-panel p-8 rounded-3xl">
-          <div className="text-center mb-8">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white mx-auto mb-4 shadow-md shadow-indigo-600/20">
-              <Search className="w-5 h-5 stroke-[2.5]" />
+        <GlassCard variant="elevated" padding="p-7 sm:p-9" className="w-full max-w-md rounded-3xl page-enter">
+          <div className="text-center mb-7">
+            <div className="flex justify-center mb-4">
+              <BrandLogo size="lg" showWordmark={false} />
             </div>
-            <h2 className="text-2xl font-extrabold font-display text-slate-900 dark:text-white">Welcome Back</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Sign in to access your analysis suite</p>
+            <h1 className="text-2xl font-extrabold font-display text-ink">Welcome Back</h1>
+            <p className="text-xs sm:text-sm text-ink-muted mt-1">
+              Sign in to access your SmartLens AI workspace
+            </p>
           </div>
 
-          {error && (
-            <div className="mb-6 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-500/10 dark:border-rose-500/25 dark:text-rose-300 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 flex-shrink-0" />
-              <span>{error}</span>
-            </div>
-          )}
+          {error && <Alert variant="error" className="mb-5">{error}</Alert>}
 
-          {/* GOOGLE SIGN IN */}
-          <button
-            type="button"
+          <Button
+            variant="secondary"
+            size="md"
+            loading={oauthLoading}
             onClick={handleGoogleSignIn}
-            disabled={oauthLoading}
-            className="btn-secondary w-full py-2.5 px-4 text-xs mb-5"
+            className="w-full mb-5 text-xs sm:text-sm"
           >
-            {oauthLoading ? (
-              <div className="w-4 h-4 border-2 border-slate-300 border-t-indigo-600 dark:border-slate-600 dark:border-t-white rounded-full animate-spin" />
-            ) : (
-              <svg className="w-4 h-4" viewBox="0 0 24 24">
+            {!oauthLoading && (
+              <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
@@ -122,29 +121,31 @@ export const Login = () => {
               </svg>
             )}
             <span>Continue with Google</span>
-          </button>
+          </Button>
 
           <div className="relative flex items-center justify-center my-5">
-            <div className="border-t border-slate-200 dark:border-slate-700/80 w-full" />
-            <span className="px-3 text-[11px] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider whitespace-nowrap">
+            <div className="border-t border-line w-full" />
+            <span className="px-3 text-[11px] font-semibold text-ink-muted uppercase tracking-wider whitespace-nowrap">
               or sign in with email
             </span>
-            <div className="border-t border-slate-200 dark:border-slate-700/80 w-full" />
+            <div className="border-t border-line w-full" />
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="login-email" className="block text-xs font-semibold text-ink-secondary mb-1.5">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
+                  id="login-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
                   required
+                  autoComplete="email"
                   className="w-full glass-input rounded-xl pl-10 pr-4 py-2.5 text-sm"
                 />
               </div>
@@ -152,60 +153,55 @@ export const Login = () => {
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Password</label>
+                <label htmlFor="login-password" className="text-xs font-semibold text-ink-secondary">
+                  Password
+                </label>
                 <Link
                   to="/forgot-password"
-                  className="text-xs font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors"
+                  className="text-xs font-semibold text-[#3B7BF6] hover:text-[#2B66D9] dark:text-[#4F8CFF] dark:hover:text-[#8BB4FF] transition-colors"
                 >
                   Forgot password?
                 </Link>
               </div>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
+                  id="login-password"
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
+                  autoComplete="current-password"
                   className="w-full glass-input rounded-xl pl-10 pr-10 py-2.5 text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-ink-muted hover:text-ink transition-colors"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
 
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="btn-primary w-full mt-2 py-3 text-sm"
-            >
-              {isLoading ? (
-                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              ) : (
-                <>
-                  <span>Sign In</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
-              )}
-            </button>
+            <Button type="submit" loading={isLoading} size="md" className="w-full mt-2">
+              <span>Sign In</span>
+              {!isLoading && <ArrowRight className="w-4 h-4" />}
+            </Button>
           </form>
 
-          <p className="mt-7 text-center text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-7 text-center text-xs text-ink-muted">
             Don't have an account?{' '}
             <Link
               to="/register"
-              className="font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+              className="font-semibold text-[#3B7BF6] hover:text-[#2B66D9] dark:text-[#4F8CFF] dark:hover:text-[#8BB4FF]"
             >
               Create an account
             </Link>
           </p>
-        </div>
+        </GlassCard>
       </div>
     </div>
   );

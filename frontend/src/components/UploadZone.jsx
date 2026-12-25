@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { UploadCloud, File, X } from 'lucide-react';
+import { UploadCloud, File, X, CheckCircle2 } from 'lucide-react';
 
 export const UploadZone = ({
   onFileSelect,
@@ -73,12 +73,20 @@ export const UploadZone = ({
         onDragOver={handleDrag}
         onDrop={handleDrop}
         onClick={() => !selectedFile && inputRef.current?.click()}
-        className={`relative rounded-2xl border-2 border-dashed p-8 text-center transition-all cursor-pointer ${
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if ((e.key === 'Enter' || e.key === ' ') && !selectedFile) {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
+        className={`relative rounded-2xl border-2 border-dashed p-7 sm:p-9 text-center transition-all cursor-pointer ${
           dragActive
-            ? 'border-indigo-500 bg-indigo-50/80 dark:border-indigo-400 dark:bg-indigo-500/10 shadow-md scale-[1.01]'
+            ? 'border-[#4F8CFF] bg-[#4F8CFF]/10 scale-[1.005]'
             : selectedFile
-            ? 'border-emerald-400 bg-emerald-50/70 dark:border-emerald-500/45 dark:bg-emerald-500/10'
-            : 'border-slate-300 bg-slate-50/70 hover:border-indigo-400 hover:bg-indigo-50/40 dark:border-slate-700 dark:bg-slate-900/40 dark:hover:border-indigo-500/50 dark:hover:bg-slate-800/40'
+            ? 'border-emerald-400/80 bg-emerald-50/70 dark:border-emerald-500/45 dark:bg-emerald-500/10'
+            : 'border-slate-300/90 bg-[#EDF2FA]/55 hover:border-[#4F8CFF]/70 hover:bg-[#EDF2FA]/90 dark:border-slate-700 dark:bg-[#0B1020]/45 dark:hover:border-[#4F8CFF]/50 dark:hover:bg-[#111A2E]/80'
         }`}
       >
         <input
@@ -91,16 +99,15 @@ export const UploadZone = ({
 
         {selectedFile ? (
           <div className="flex items-center justify-between gap-4 max-w-md mx-auto">
-            <div className="flex items-center gap-3 text-left overflow-hidden">
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+            <div className="flex items-center gap-3 text-left min-w-0">
+              <div className="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
                 <File className="w-5 h-5" />
               </div>
-              <div className="overflow-hidden">
-                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
-                  {selectedFile.name}
-                </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB • Ready to analyze
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-ink truncate">{selectedFile.name}</p>
+                <p className="text-xs text-ink-muted flex items-center gap-1 mt-0.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                  <span>{(selectedFile.size / (1024 * 1024)).toFixed(2)} MB • Ready to analyze</span>
                 </p>
               </div>
             </div>
@@ -110,29 +117,32 @@ export const UploadZone = ({
                 e.stopPropagation();
                 handleClear();
               }}
-              className="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-rose-50 hover:border-rose-200 text-slate-500 hover:text-rose-600 dark:bg-slate-800 dark:border-slate-700 dark:hover:bg-rose-500/20 dark:text-slate-400 dark:hover:text-rose-300 transition-colors"
+              aria-label="Remove selected file"
+              className="p-2 rounded-xl bg-white border border-line hover:bg-rose-50 hover:border-rose-200 text-ink-muted hover:text-rose-600 dark:bg-white/10 dark:hover:bg-rose-500/20 dark:hover:text-rose-300 transition-colors flex-shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center gap-3">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-200/80 text-indigo-600 dark:bg-indigo-500/15 dark:border-indigo-500/25 dark:text-indigo-400 flex items-center justify-center shadow-sm">
+            <div className="w-14 h-14 rounded-2xl bg-white dark:bg-[#111A2E] border border-line text-[#3B7BF6] dark:text-[#4F8CFF] flex items-center justify-center shadow-glass-sm">
               <UploadCloud className="w-7 h-7" />
             </div>
             <div>
-              <p className="text-base font-semibold text-slate-800 dark:text-slate-100">{label}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{hint}</p>
+              <p className="text-sm sm:text-base font-bold text-ink">{label}</p>
+              <p className="text-xs text-ink-muted mt-1">{hint}</p>
             </div>
-            <span className="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-indigo-600 shadow-sm dark:bg-slate-800 dark:border-slate-700 dark:text-indigo-300">
-              Browse from device or drop here
+            <span className="text-xs font-semibold px-4 py-1.5 rounded-full bg-white dark:bg-[#16223C] border border-line text-[#3B7BF6] dark:text-[#8BB4FF] shadow-glass-sm">
+              Browse files or drag & drop
             </span>
           </div>
         )}
       </div>
 
       {error && (
-        <p className="mt-2 text-xs font-medium text-rose-600 dark:text-rose-400 text-center">{error}</p>
+        <p className="mt-2.5 text-xs font-semibold text-rose-600 dark:text-rose-400 text-center">
+          {error}
+        </p>
       )}
     </div>
   );

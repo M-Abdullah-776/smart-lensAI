@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Copy, Check, Download, Sparkles } from 'lucide-react';
 import { AiDisclaimer } from './AiDisclaimer';
+import { GlassCard } from './ui/GlassCard';
+import { Button } from './ui/Button';
 
 export const ResultCard = ({ title, rawContent, children, isResume = false }) => {
   const [copied, setCopied] = useState(false);
@@ -24,43 +26,35 @@ export const ResultCard = ({ title, rawContent, children, isResume = false }) =>
   };
 
   return (
-    <div className="w-full glass-panel rounded-2xl p-6 mt-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400 flex items-center justify-center">
+    <GlassCard variant="elevated" className="w-full mt-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-line gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#4F8CFF]/15 to-[#8B7CFF]/15 border border-[#4F8CFF]/25 text-[#3B7BF6] dark:text-[#4F8CFF] flex items-center justify-center flex-shrink-0">
             <Sparkles className="w-4 h-4" />
           </div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 font-display">{title}</h3>
+          <h3 className="text-base sm:text-lg font-bold text-ink font-display truncate">{title}</h3>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="btn-secondary text-xs px-3 py-1.5"
-            title="Copy Output"
-          >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? 'Copied!' : 'Copy'}</span>
-          </button>
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <Button variant="secondary" size="sm" onClick={handleCopy} title="Copy Output">
+            {copied ? (
+              <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            ) : (
+              <Copy className="w-3.5 h-3.5" />
+            )}
+            <span>{copied ? 'Copied' : 'Copy'}</span>
+          </Button>
 
-          <button
-            type="button"
-            onClick={handleDownload}
-            className="btn-secondary text-xs px-3 py-1.5"
-            title="Download TXT"
-          >
+          <Button variant="secondary" size="sm" onClick={handleDownload} title="Download TXT">
             <Download className="w-3.5 h-3.5" />
-            <span>Download</span>
-          </button>
+            <span>Export TXT</span>
+          </Button>
         </div>
       </div>
 
       <AiDisclaimer resume={isResume} />
 
-      <div className="mt-4 text-slate-700 dark:text-slate-200">
-        {children}
-      </div>
-    </div>
+      <div className="mt-4 text-ink-secondary">{children}</div>
+    </GlassCard>
   );
 };

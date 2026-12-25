@@ -2,8 +2,11 @@ import React, { useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { ParticleBackground } from '../components/ParticleBackground';
+import { GlassCard } from '../components/ui/GlassCard';
+import { Button } from '../components/ui/Button';
+import { Alert } from '../components/ui/Alert';
 import api from '../services/api';
-import { Lock, Eye, EyeOff, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Lock, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
 
 export const ResetPassword = () => {
   const [searchParams] = useSearchParams();
@@ -46,35 +49,26 @@ export const ResetPassword = () => {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-background">
+    <div className="relative min-h-screen flex flex-col bg-canvas text-ink">
       <ParticleBackground />
       <Navbar />
 
       <div className="relative z-10 flex-grow flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md glass-panel p-8 rounded-3xl">
+        <GlassCard variant="elevated" padding="p-7 sm:p-9" className="w-full max-w-md rounded-3xl page-enter">
           <div className="text-center mb-6">
-            <h2 className="text-2xl font-extrabold font-display text-slate-900 dark:text-white">
-              Create New Password
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Set a secure password for your account
-            </p>
+            <h1 className="text-2xl font-extrabold font-display text-ink">Create New Password</h1>
+            <p className="text-xs sm:text-sm text-ink-muted mt-1">Set a secure password for your account</p>
           </div>
 
-          {error && (
-            <div className="mb-6 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-500/10 dark:border-rose-500/25 dark:text-rose-300 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 flex-shrink-0" />
-              <span>{error}</span>
-            </div>
-          )}
+          {error && <Alert variant="error" className="mb-5">{error}</Alert>}
 
           {success ? (
             <div className="text-center py-4">
-              <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-400 flex items-center justify-center mx-auto mb-3">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">Password Updated!</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mb-6">
+              <h2 className="text-base font-bold text-ink mb-2 font-display">Password Updated!</h2>
+              <p className="text-xs sm:text-sm text-ink-secondary mb-6">
                 Your password has been changed successfully. You can now log in.
               </p>
               <Link to="/login" className="btn-primary px-5 py-2.5 text-xs">
@@ -84,11 +78,9 @@ export const ResetPassword = () => {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                  New Password
-                </label>
+                <label className="block text-xs font-semibold text-ink-secondary mb-1.5">New Password</label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={newPassword}
@@ -100,7 +92,8 @@ export const ResetPassword = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-ink-muted hover:text-ink"
                   >
                     {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
@@ -108,11 +101,9 @@ export const ResetPassword = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                  Confirm New Password
-                </label>
+                <label className="block text-xs font-semibold text-ink-secondary mb-1.5">Confirm New Password</label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={confirmPassword}
@@ -124,16 +115,12 @@ export const ResetPassword = () => {
                 </div>
               </div>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="btn-primary w-full py-3 text-sm"
-              >
-                {loading ? 'Saving...' : 'Set New Password'}
-              </button>
+              <Button type="submit" loading={loading} className="w-full">
+                <span>{loading ? 'Saving...' : 'Set New Password'}</span>
+              </Button>
             </form>
           )}
-        </div>
+        </GlassCard>
       </div>
     </div>
   );
