@@ -4,7 +4,7 @@ import { useAuthStore } from '../stores/authStore';
 import api from '../services/api';
 import { ParticleBackground } from '../components/ParticleBackground';
 import { Navbar } from '../components/Navbar';
-import { Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle, Search } from 'lucide-react';
 
 export const Login = () => {
   const [email, setEmail] = useState('');
@@ -83,22 +83,22 @@ export const Login = () => {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#0a0a1a]">
+    <div className="relative min-h-screen flex flex-col bg-background">
       <ParticleBackground />
       <Navbar />
 
       <div className="relative z-10 flex-grow flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md glass-panel p-8 rounded-3xl border border-white/10 shadow-2xl backdrop-blur-2xl">
+        <div className="w-full max-w-md glass-panel p-8 rounded-3xl">
           <div className="text-center mb-8">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-2xl mx-auto mb-4 shadow-lg shadow-indigo-500/25">
-              🔍
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white mx-auto mb-4 shadow-md shadow-indigo-600/20">
+              <Search className="w-5 h-5 stroke-[2.5]" />
             </div>
-            <h2 className="text-2xl font-bold font-display text-white">Welcome Back</h2>
-            <p className="text-xs text-slate-400 mt-1">Sign in to access your analysis suite</p>
+            <h2 className="text-2xl font-extrabold font-display text-slate-900 dark:text-white">Welcome Back</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Sign in to access your analysis suite</p>
           </div>
 
           {error && (
-            <div className="mb-6 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center gap-2">
+            <div className="mb-6 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-500/10 dark:border-rose-500/25 dark:text-rose-300 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>{error}</span>
             </div>
@@ -109,10 +109,10 @@ export const Login = () => {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={oauthLoading}
-            className="w-full py-2.5 px-4 rounded-xl border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 text-white font-medium text-xs flex items-center justify-center gap-2.5 transition-all mb-4 disabled:opacity-50"
+            className="btn-secondary w-full py-2.5 px-4 text-xs mb-5"
           >
             {oauthLoading ? (
-              <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+              <div className="w-4 h-4 border-2 border-slate-300 border-t-indigo-600 dark:border-slate-600 dark:border-t-white rounded-full animate-spin" />
             ) : (
               <svg className="w-4 h-4" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -124,15 +124,19 @@ export const Login = () => {
             <span>Continue with Google</span>
           </button>
 
-          <div className="relative flex items-center justify-center my-4">
-            <div className="border-t border-white/10 w-full" />
-            <span className="bg-[#0f0f26] px-3 text-[11px] text-slate-500 uppercase tracking-wider">or sign in with email</span>
-            <div className="border-t border-white/10 w-full" />
+          <div className="relative flex items-center justify-center my-5">
+            <div className="border-t border-slate-200 dark:border-slate-700/80 w-full" />
+            <span className="px-3 text-[11px] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider whitespace-nowrap">
+              or sign in with email
+            </span>
+            <div className="border-t border-slate-200 dark:border-slate-700/80 w-full" />
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Email Address
+              </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
@@ -148,8 +152,11 @@ export const Login = () => {
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-medium text-slate-300">Password</label>
-                <Link to="/forgot-password" className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors">
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Password</label>
+                <Link
+                  to="/forgot-password"
+                  className="text-xs font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors"
+                >
                   Forgot password?
                 </Link>
               </div>
@@ -166,7 +173,7 @@ export const Login = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -176,10 +183,10 @@ export const Login = () => {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-indigo-500 via-indigo-600 to-violet-600 hover:from-indigo-600 hover:to-violet-700 text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              className="btn-primary w-full mt-2 py-3 text-sm"
             >
               {isLoading ? (
-                <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
               ) : (
                 <>
                   <span>Sign In</span>
@@ -189,9 +196,12 @@ export const Login = () => {
             </button>
           </form>
 
-          <p className="mt-8 text-center text-xs text-slate-400">
+          <p className="mt-7 text-center text-xs text-slate-500 dark:text-slate-400">
             Don't have an account?{' '}
-            <Link to="/register" className="font-semibold text-indigo-400 hover:text-indigo-300">
+            <Link
+              to="/register"
+              className="font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+            >
               Create an account
             </Link>
           </p>

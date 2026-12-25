@@ -3,7 +3,7 @@ import { useSettingsStore } from '../stores/settingsStore';
 
 export const ParticleBackground = () => {
   const canvasRef = useRef(null);
-  const { particlesEnabled } = useSettingsStore();
+  const { particlesEnabled, darkMode } = useSettingsStore();
 
   useEffect(() => {
     if (!particlesEnabled) return;
@@ -23,17 +23,22 @@ export const ParticleBackground = () => {
     };
     window.addEventListener('resize', handleResize);
 
-    const particleCount = Math.min(80, Math.floor(window.innerWidth / 18));
+    const primaryRgb = darkMode ? '129, 140, 248' : '79, 70, 229';
+    const accentRgb = darkMode ? '34, 211, 238' : '8, 145, 178';
+    const lineMaxAlpha = darkMode ? 0.14 : 0.11;
+    const dotAlpha = darkMode ? 0.55 : 0.35;
+
+    const particleCount = Math.min(72, Math.floor(window.innerWidth / 20));
     const particles = [];
 
     for (let i = 0; i < particleCount; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        radius: Math.random() * 1.5 + 0.8,
-        color: Math.random() > 0.5 ? 'rgba(99, 102, 241, ' : 'rgba(6, 182, 212, ',
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        radius: Math.random() * 1.4 + 0.8,
+        rgb: Math.random() > 0.45 ? primaryRgb : accentRgb,
       });
     }
 
@@ -47,7 +52,6 @@ export const ParticleBackground = () => {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Draw connecting lines
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
@@ -58,14 +62,13 @@ export const ParticleBackground = () => {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(99, 102, 241, ${0.15 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(${primaryRgb}, ${lineMaxAlpha * (1 - dist / 120)})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }
         }
       }
 
-      // Draw particles
       for (let p of particles) {
         p.x += p.vx;
         p.y += p.vy;
@@ -75,18 +78,17 @@ export const ParticleBackground = () => {
         if (p.y < 0) p.y = height;
         if (p.y > height) p.y = 0;
 
-        // Subtle mouse repulsion
         const mdx = p.x - mouse.x;
         const mdy = p.y - mouse.y;
         const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-        if (mdist < 100) {
-          p.x += (mdx / mdist) * 1.2;
-          p.y += (mdy / mdist) * 1.2;
+        if (mdist < 100 && mdist > 0) {
+          p.x += (mdx / mdist) * 1.1;
+          p.y += (mdy / mdist) * 1.1;
         }
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.color + '0.7)';
+        ctx.fillStyle = `rgba(${p.rgb}, ${dotAlpha})`;
         ctx.fill();
       }
 
@@ -100,14 +102,14 @@ export const ParticleBackground = () => {
       window.removeEventListener('mousemove', handleMouseMove);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [particlesEnabled]);
+  }, [particlesEnabled, darkMode]);
 
   if (!particlesEnabled) return null;
 
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-60"
+      className="fixed inset-0 pointer-events-none z-0 opacity-75"
     />
   );
 };

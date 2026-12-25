@@ -1,13 +1,26 @@
 import { create } from 'zustand';
 import api from '../services/api';
 
-// Apply saved theme on load
-const _savedDark = localStorage.getItem('smartlens_theme') !== 'light';
-if (!_savedDark) document.body.classList.add('light-mode');
+const applyThemeClass = (isDark) => {
+  const root = document.documentElement;
+  if (isDark) {
+    root.classList.add('dark');
+    root.style.colorScheme = 'dark';
+  } else {
+    root.classList.remove('dark');
+    root.style.colorScheme = 'light';
+  }
+  // Clean up any legacy light-mode body class
+  document.body.classList.remove('light-mode');
+};
+
+const savedTheme = localStorage.getItem('smartlens_theme');
+const initialDark = savedTheme ? savedTheme === 'dark' : true;
+applyThemeClass(initialDark);
 
 export const useSettingsStore = create((set) => ({
   particlesEnabled: localStorage.getItem('smartlens_particles') !== 'false',
-  darkMode: localStorage.getItem('smartlens_theme') !== 'light',
+  darkMode: initialDark,
   announcements: [],
 
   toggleParticles: () => {
@@ -22,13 +35,16 @@ export const useSettingsStore = create((set) => ({
     set((state) => {
       const nextDark = !state.darkMode;
       localStorage.setItem('smartlens_theme', nextDark ? 'dark' : 'light');
-      if (nextDark) {
-        document.body.classList.remove('light-mode');
-      } else {
-        document.body.classList.add('light-mode');
-      }
+      applyThemeClass(nextDark);
       return { darkMode: nextDark };
     });
+  },
+
+  setTheme: (mode) => {
+    const isDark = mode === 'dark';
+    localStorage.setItem('smartlens_theme', isDark ? 'dark' : 'light');
+    applyThemeClass(isDark);
+    set({ darkMode: isDark });
   },
 
   fetchAnnouncements: async () => {

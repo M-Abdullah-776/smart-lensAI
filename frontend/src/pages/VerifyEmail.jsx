@@ -8,7 +8,7 @@ import { CheckCircle2, XCircle, ArrowRight, Loader2 } from 'lucide-react';
 export const VerifyEmail = () => {
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token');
-  const [status, setStatus] = useState('verifying'); // 'verifying', 'success', 'error'
+  const [status, setStatus] = useState('verifying');
   const [message, setMessage] = useState('');
 
   useEffect(() => {
@@ -33,31 +33,28 @@ export const VerifyEmail = () => {
   }, [token]);
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#0a0a1a]">
+    <div className="relative min-h-screen flex flex-col bg-background">
       <ParticleBackground />
       <Navbar />
 
       <div className="relative z-10 flex-grow flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md glass-panel p-8 rounded-3xl border border-white/10 shadow-2xl text-center">
+        <div className="w-full max-w-md glass-panel p-8 rounded-3xl text-center">
           {status === 'verifying' && (
             <div>
-              <Loader2 className="w-12 h-12 text-indigo-400 animate-spin mx-auto mb-4" />
-              <h3 className="text-lg font-bold text-white mb-2">Verifying Email...</h3>
-              <p className="text-xs text-slate-400">Validating your security verification token</p>
+              <Loader2 className="w-12 h-12 text-indigo-600 dark:text-indigo-400 animate-spin mx-auto mb-4" />
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Verifying Email...</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Validating your security verification token</p>
             </div>
           )}
 
           {status === 'success' && (
             <div>
-              <div className="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h3 className="text-lg font-bold text-white mb-2">Email Verified!</h3>
-              <p className="text-xs text-slate-300 mb-6">{message}</p>
-              <Link
-                to="/login"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all"
-              >
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Email Verified!</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-300 mb-6">{message}</p>
+              <Link to="/login" className="btn-primary px-6 py-2.5 text-sm">
                 <span>Proceed to Sign In</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
@@ -66,15 +63,12 @@ export const VerifyEmail = () => {
 
           {status === 'error' && (
             <div>
-              <div className="w-14 h-14 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto mb-4">
+              <div className="w-14 h-14 rounded-full bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400 flex items-center justify-center mx-auto mb-4">
                 <XCircle className="w-8 h-8" />
               </div>
-              <h3 className="text-lg font-bold text-white mb-2">Verification Failed</h3>
-              <p className="text-xs text-slate-400 mb-6">{message}</p>
-              <Link
-                to="/register"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl glass-panel hover:bg-white/10 text-slate-200 font-semibold text-sm transition-all"
-              >
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Verification Failed</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">{message}</p>
+              <Link to="/register" className="btn-secondary px-6 py-2.5 text-sm">
                 <span>Return to Registration</span>
               </Link>
             </div>

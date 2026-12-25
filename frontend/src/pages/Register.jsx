@@ -99,46 +99,71 @@ export const Register = () => {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#0a0a1a]">
+    <div className="relative min-h-screen flex flex-col bg-background">
       <ParticleBackground />
       <Navbar />
 
       <div className="relative z-10 flex-grow flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-lg glass-panel p-8 rounded-3xl border border-white/10 shadow-2xl backdrop-blur-2xl">
+        <div className="w-full max-w-lg glass-panel p-8 rounded-3xl">
           <div className="text-center mb-6">
-            <h2 className="text-2xl font-bold font-display text-white">Create Your Account</h2>
-            <p className="text-xs text-slate-400 mt-1">Unlock real-time AI content analysis</p>
+            <h2 className="text-2xl font-extrabold font-display text-slate-900 dark:text-white">
+              Create Your Account
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Unlock real-time AI content analysis
+            </p>
           </div>
 
           {/* 3-STEP PROGRESS INDICATOR */}
-          <div className="flex items-center justify-between mb-8 px-4">
+          <div className="flex items-center justify-between mb-7 px-2">
             <div className="flex items-center gap-2">
-              <div className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center ${
-                fullName && email ? 'bg-indigo-600 text-white' : 'bg-white/10 text-slate-400'
-              }`}>1</div>
-
-
-
-              <span className="text-xs font-medium text-slate-300 hidden sm:inline">Identity</span>
+              <div
+                className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center transition-colors ${
+                  fullName && email
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                }`}
+              >
+                1
+              </div>
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-300 hidden sm:inline">
+                Identity
+              </span>
             </div>
-            <div className="flex-1 h-0.5 mx-2 bg-white/10" />
+            <div className="flex-1 h-0.5 mx-2 bg-slate-200 dark:bg-slate-800" />
             <div className="flex items-center gap-2">
-              <div className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center ${
-                password && confirmPassword ? 'bg-indigo-600 text-white' : 'bg-white/10 text-slate-400'
-              }`}>2</div>
-              <span className="text-xs font-medium text-slate-300 hidden sm:inline">Security</span>
+              <div
+                className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center transition-colors ${
+                  password && confirmPassword
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                }`}
+              >
+                2
+              </div>
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-300 hidden sm:inline">
+                Security
+              </span>
             </div>
-            <div className="flex-1 h-0.5 mx-2 bg-white/10" />
+            <div className="flex-1 h-0.5 mx-2 bg-slate-200 dark:bg-slate-800" />
             <div className="flex items-center gap-2">
-              <div className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center ${
-                termsAccepted ? 'bg-indigo-600 text-white' : 'bg-white/10 text-slate-400'
-              }`}>3</div>
-              <span className="text-xs font-medium text-slate-300 hidden sm:inline">Verify</span>
+              <div
+                className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center transition-colors ${
+                  termsAccepted
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                }`}
+              >
+                3
+              </div>
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-300 hidden sm:inline">
+                Verify
+              </span>
             </div>
           </div>
 
           {error && (
-            <div className="mb-6 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center gap-2">
+            <div className="mb-6 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-500/10 dark:border-rose-500/25 dark:text-rose-300 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>{error}</span>
             </div>
@@ -146,15 +171,12 @@ export const Register = () => {
 
           {successMessage ? (
             <div className="text-center py-6">
-              <div className="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h3 className="text-lg font-bold text-white mb-2">Account Created!</h3>
-              <p className="text-sm text-slate-300 mb-6 max-w-sm mx-auto">{successMessage}</p>
-              <Link
-                to="/login"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all"
-              >
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Account Created!</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mb-6 max-w-sm mx-auto">{successMessage}</p>
+              <Link to="/login" className="btn-primary px-6 py-2.5 text-sm">
                 <span>Proceed to Sign In</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
@@ -166,10 +188,10 @@ export const Register = () => {
                 type="button"
                 onClick={handleGoogleSignUp}
                 disabled={oauthLoading}
-                className="w-full py-2.5 px-4 rounded-xl border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 text-white font-medium text-xs flex items-center justify-center gap-2.5 transition-all mb-4 disabled:opacity-50"
+                className="btn-secondary w-full py-2.5 px-4 text-xs mb-5"
               >
                 {oauthLoading ? (
-                  <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-slate-300 border-t-indigo-600 dark:border-slate-600 dark:border-t-white rounded-full animate-spin" />
                 ) : (
                   <svg className="w-4 h-4" viewBox="0 0 24 24">
                     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -181,130 +203,146 @@ export const Register = () => {
                 <span>Continue with Google</span>
               </button>
 
-              <div className="relative flex items-center justify-center my-4">
-                <div className="border-t border-white/10 w-full" />
-                <span className="bg-[#0f0f26] px-3 text-[11px] text-slate-500 uppercase tracking-wider">or register with email</span>
-                <div className="border-t border-white/10 w-full" />
+              <div className="relative flex items-center justify-center my-5">
+                <div className="border-t border-slate-200 dark:border-slate-700/80 w-full" />
+                <span className="px-3 text-[11px] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider whitespace-nowrap">
+                  or register with email
+                </span>
+                <div className="border-t border-slate-200 dark:border-slate-700/80 w-full" />
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">Full Name</label>
-                <div className="relative">
-                  <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Muhammad Zubair"
-                    required
-                    className="w-full glass-input rounded-xl pl-10 pr-4 py-2.5 text-sm"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@example.com"
-                    required
-                    className="w-full glass-input rounded-xl pl-10 pr-4 py-2.5 text-sm"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Full Name
+                  </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
-                      type={showPassword ? 'text' : 'password'}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Min 8 letters & numbers"
-                      required
-                      className="w-full glass-input rounded-xl pl-10 pr-9 py-2.5 text-sm"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200"
-                    >
-                      {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Confirm Password</label>
-                  <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                      placeholder="Repeat password"
+                      type="text"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="Muhammad Zubair"
                       required
                       className="w-full glass-input rounded-xl pl-10 pr-4 py-2.5 text-sm"
                     />
                   </div>
                 </div>
-              </div>
 
-              {password && (
-                <div className="space-y-1 pt-1">
-                  <div className="flex justify-between text-[11px] text-slate-400">
-                    <span>Password Strength</span>
-                    <span className="font-semibold text-slate-200">
-                      {strengthLabels[Math.min(strength, 3)]}
-                    </span>
-                  </div>
-                  <div className="flex gap-1 h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                    <div className={`h-full ${strengthColors[Math.min(strength, 3)]} transition-all duration-300`} style={{ width: `${(strength / 4) * 100}%` }} />
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Email Address
+                  </label>
+                  <div className="relative">
+                    <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="name@example.com"
+                      required
+                      className="w-full glass-input rounded-xl pl-10 pr-4 py-2.5 text-sm"
+                    />
                   </div>
                 </div>
-              )}
 
-              <div className="flex items-start gap-2 pt-2">
-                <input
-                  type="checkbox"
-                  id="terms"
-                  checked={termsAccepted}
-                  onChange={(e) => setTermsAccepted(e.target.checked)}
-                  className="mt-0.5 rounded border-white/20 bg-white/5 text-indigo-600 focus:ring-0 cursor-pointer"
-                />
-                <label htmlFor="terms" className="text-xs text-slate-400 cursor-pointer leading-tight">
-                  I agree to the Terms of Service and acknowledge that analytical outputs are AI-generated suggestions.
-                </label>
-              </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                      Password
+                    </label>
+                    <div className="relative">
+                      <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Min 8 letters & numbers"
+                        required
+                        className="w-full glass-input rounded-xl pl-10 pr-9 py-2.5 text-sm"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                      >
+                        {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                      </button>
+                    </div>
+                  </div>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full mt-4 py-3 rounded-xl bg-gradient-to-r from-indigo-500 via-indigo-600 to-violet-600 hover:from-indigo-600 hover:to-violet-700 text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
-              >
-                {loading ? (
-                  <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-                ) : (
-                  <>
-                    <span>Create Free Account</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                      Confirm Password
+                    </label>
+                    <div className="relative">
+                      <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        placeholder="Repeat password"
+                        required
+                        className="w-full glass-input rounded-xl pl-10 pr-4 py-2.5 text-sm"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {password && (
+                  <div className="space-y-1.5 pt-1">
+                    <div className="flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                      <span>Password Strength</span>
+                      <span className="font-semibold text-slate-800 dark:text-slate-200">
+                        {strengthLabels[Math.min(strength, 3)]}
+                      </span>
+                    </div>
+                    <div className="flex gap-1 h-1.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full ${strengthColors[Math.min(strength, 3)]} transition-all duration-300`}
+                        style={{ width: `${(strength / 4) * 100}%` }}
+                      />
+                    </div>
+                  </div>
                 )}
-              </button>
-            </form>
+
+                <div className="flex items-start gap-2.5 pt-2">
+                  <input
+                    type="checkbox"
+                    id="terms"
+                    checked={termsAccepted}
+                    onChange={(e) => setTermsAccepted(e.target.checked)}
+                    className="mt-0.5 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                  />
+                  <label htmlFor="terms" className="text-xs text-slate-600 dark:text-slate-400 cursor-pointer leading-snug">
+                    I agree to the Terms of Service and acknowledge that analytical outputs are AI-generated suggestions.
+                  </label>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn-primary w-full mt-4 py-3 text-sm"
+                >
+                  {loading ? (
+                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  ) : (
+                    <>
+                      <span>Create Free Account</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+              </form>
             </>
           )}
 
-          <p className="mt-6 text-center text-xs text-slate-400">
+          <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
             Already registered?{' '}
-            <Link to="/login" className="font-semibold text-indigo-400 hover:text-indigo-300">
+            <Link
+              to="/login"
+              className="font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+            >
               Sign in instead
             </Link>
           </p>
