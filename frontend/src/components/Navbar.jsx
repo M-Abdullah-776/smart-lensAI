@@ -52,12 +52,6 @@ export const Navbar = ({ hasSidebar = false, onOpenMobileSidebar = null }) => {
         {isHome && (
           <nav className="hidden lg:flex items-center gap-1" aria-label="Landing navigation">
             <a
-              href="#preview"
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-ink-secondary hover:text-ink hover:bg-surface-secondary/80 dark:hover:bg-white/5 transition-colors"
-            >
-              Product Preview
-            </a>
-            <a
               href="#features"
               className="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-ink-secondary hover:text-ink hover:bg-surface-secondary/80 dark:hover:bg-white/5 transition-colors"
             >
@@ -168,13 +162,6 @@ export const Navbar = ({ hasSidebar = false, onOpenMobileSidebar = null }) => {
       {/* Mobile/Tablet Public Menu on Landing */}
       {isHome && !isAuthenticated && publicMenuOpen && (
         <div className="lg:hidden border-t border-line bg-white/95 dark:bg-[#0B1020]/95 backdrop-blur-xl px-4 py-3 space-y-1">
-          <a
-            href="#preview"
-            onClick={() => setPublicMenuOpen(false)}
-            className="block px-3 py-2.5 rounded-xl text-sm font-medium text-ink-secondary hover:text-ink hover:bg-surface-secondary dark:hover:bg-white/5"
-          >
-            Product Preview
-          </a>
           <a
             href="#features"
             onClick={() => setPublicMenuOpen(false)}
