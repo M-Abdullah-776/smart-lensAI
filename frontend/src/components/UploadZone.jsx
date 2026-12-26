@@ -83,10 +83,10 @@ export const UploadZone = ({
         }}
         className={`relative rounded-2xl border-2 border-dashed p-7 sm:p-9 text-center transition-all cursor-pointer ${
           dragActive
-            ? 'border-[#4F8CFF] bg-[#4F8CFF]/10 scale-[1.005]'
+            ? 'border-accent bg-accent-soft scale-[1.005]'
             : selectedFile
-            ? 'border-emerald-400/80 bg-emerald-50/70 dark:border-emerald-500/45 dark:bg-emerald-500/10'
-            : 'border-slate-300/90 bg-[#EDF2FA]/55 hover:border-[#4F8CFF]/70 hover:bg-[#EDF2FA]/90 dark:border-slate-700 dark:bg-[#0B1020]/45 dark:hover:border-[#4F8CFF]/50 dark:hover:bg-[#111A2E]/80'
+            ? 'border-accent bg-accent-soft'
+            : 'border-line bg-paper hover:border-accent hover:bg-accent-soft'
         }`}
       >
         <input
@@ -100,13 +100,13 @@ export const UploadZone = ({
         {selectedFile ? (
           <div className="flex items-center justify-between gap-4 max-w-md mx-auto">
             <div className="flex items-center gap-3 text-left min-w-0">
-              <div className="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-accent text-on-accent flex items-center justify-center flex-shrink-0">
                 <File className="w-5 h-5" />
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-bold text-ink truncate">{selectedFile.name}</p>
-                <p className="text-xs text-ink-muted flex items-center gap-1 mt-0.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                <p className="text-xs text-muted flex items-center gap-1 mt-0.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-accent flex-shrink-0" />
                   <span>{(selectedFile.size / (1024 * 1024)).toFixed(2)} MB • Ready to analyze</span>
                 </p>
               </div>
@@ -118,21 +118,21 @@ export const UploadZone = ({
                 handleClear();
               }}
               aria-label="Remove selected file"
-              className="p-2 rounded-xl bg-white border border-line hover:bg-rose-50 hover:border-rose-200 text-ink-muted hover:text-rose-600 dark:bg-white/10 dark:hover:bg-rose-500/20 dark:hover:text-rose-300 transition-colors flex-shrink-0"
+              className="p-2 rounded-xl bg-paper border border-line hover:bg-accent hover:border-accent text-muted hover:text-on-accent transition-colors flex-shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center gap-3">
-            <div className="w-14 h-14 rounded-2xl bg-white dark:bg-[#111A2E] border border-line text-[#3B7BF6] dark:text-[#4F8CFF] flex items-center justify-center shadow-glass-sm">
+            <div className="w-14 h-14 rounded-2xl bg-surface border border-line text-accent flex items-center justify-center shadow-glass-sm">
               <UploadCloud className="w-7 h-7" />
             </div>
             <div>
               <p className="text-sm sm:text-base font-bold text-ink">{label}</p>
-              <p className="text-xs text-ink-muted mt-1">{hint}</p>
+              <p className="text-xs text-muted mt-1">{hint}</p>
             </div>
-            <span className="text-xs font-semibold px-4 py-1.5 rounded-full bg-white dark:bg-[#16223C] border border-line text-[#3B7BF6] dark:text-[#8BB4FF] shadow-glass-sm">
+            <span className="text-xs font-semibold px-4 py-1.5 rounded-full bg-accent-soft border border-line text-accent shadow-glass-sm">
               Browse files or drag & drop
             </span>
           </div>
@@ -140,7 +140,7 @@ export const UploadZone = ({
       </div>
 
       {error && (
-        <p className="mt-2.5 text-xs font-semibold text-rose-600 dark:text-rose-400 text-center">
+        <p className="mt-2.5 text-xs font-semibold text-accent text-center">
           {error}
         </p>
       )}

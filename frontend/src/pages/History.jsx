@@ -78,17 +78,17 @@ export const History = () => {
   const getToolMeta = (tool) => {
     switch (tool) {
       case 'document':
-        return { icon: <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400" />, label: 'Document', tone: 'blue' };
+        return { icon: <FileText className="w-4 h-4 text-accent" />, label: 'Document', tone: 'blue' };
       case 'youtube':
-        return { icon: <Youtube className="w-4 h-4 text-rose-600 dark:text-rose-400" />, label: 'YouTube', tone: 'rose' };
+        return { icon: <Youtube className="w-4 h-4 text-accent" />, label: 'YouTube', tone: 'rose' };
       case 'pdf_qa':
-        return { icon: <MessageSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />, label: 'PDF Q&A', tone: 'emerald' };
+        return { icon: <MessageSquare className="w-4 h-4 text-accent" />, label: 'PDF Q&A', tone: 'emerald' };
       case 'resume':
-        return { icon: <FileCheck2 className="w-4 h-4 text-amber-600 dark:text-amber-400" />, label: 'Resume', tone: 'amber' };
+        return { icon: <FileCheck2 className="w-4 h-4 text-accent" />, label: 'Resume', tone: 'amber' };
       case 'url':
-        return { icon: <Globe className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />, label: 'URL', tone: 'cyan' };
+        return { icon: <Globe className="w-4 h-4 text-accent" />, label: 'URL', tone: 'cyan' };
       default:
-        return { icon: <HistoryIcon className="w-4 h-4 text-ink-muted" />, label: tool, tone: 'neutral' };
+        return { icon: <HistoryIcon className="w-4 h-4 text-muted" />, label: tool, tone: 'neutral' };
     }
   };
 
@@ -152,8 +152,8 @@ export const History = () => {
             }}
             className={`text-xs px-3.5 py-2 rounded-xl font-semibold transition-all border ${
               toolFilter === key
-                ? 'bg-gradient-to-r from-[#4F8CFF] to-[#6D6BFF] text-white border-transparent shadow-brand'
-                : 'glass-panel text-ink-secondary hover:text-ink'
+                ? 'bg-accent text-on-accent border-accent shadow-brand'
+                : 'glass-panel text-muted hover:text-ink'
             }`}
           >
             {label}
@@ -186,7 +186,7 @@ export const History = () => {
             {/* DESKTOP TABLE */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-surface-secondary/75 dark:bg-[#0B1020]/55 border-b border-line text-ink-muted uppercase tracking-wider text-[10px]">
+                <thead className="bg-paper border-b border-line text-muted uppercase tracking-wider text-[10px]">
                   <tr>
                     <th className="px-5 py-3.5 font-bold">Engine</th>
                     <th className="px-5 py-3.5 font-bold">Input Target</th>
@@ -200,7 +200,7 @@ export const History = () => {
                     return (
                       <tr
                         key={r.id}
-                        className="hover:bg-surface-secondary/50 dark:hover:bg-white/[0.03] transition-colors"
+                        className="hover:bg-paper transition-colors"
                       >
                         <td className="px-5 py-3.5">
                           <Badge tone={meta.tone}>
@@ -211,7 +211,7 @@ export const History = () => {
                         <td className="px-5 py-3.5 font-semibold text-ink max-w-xs truncate">
                           {r.input_name}
                         </td>
-                        <td className="px-5 py-3.5 text-ink-muted whitespace-nowrap">
+                        <td className="px-5 py-3.5 text-muted whitespace-nowrap">
                           {new Date(r.created_at).toLocaleDateString()} at{' '}
                           {new Date(r.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </td>
@@ -222,7 +222,7 @@ export const History = () => {
                           <button
                             type="button"
                             onClick={() => handleDelete(r.id)}
-                            className="p-2 rounded-xl hover:bg-rose-50 text-ink-muted hover:text-rose-600 dark:hover:bg-rose-500/20 dark:hover:text-rose-400 transition-colors align-middle"
+                            className="p-2 rounded-xl hover:bg-accent-soft text-muted hover:text-accent transition-colors align-middle"
                             title="Delete Record"
                             aria-label="Delete Record"
                           >
@@ -280,7 +280,7 @@ export const History = () => {
         actions={
           <>
             <Button variant="secondary" size="sm" onClick={handleCopyActive}>
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-accent" /> : <Copy className="w-3.5 h-3.5" />}
               <span className="hidden sm:inline">{copied ? 'Copied' : 'Copy'}</span>
             </Button>
             <Button variant="secondary" size="sm" onClick={handleDownloadActive}>

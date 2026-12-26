@@ -139,7 +139,7 @@ export const PdfQA = () => {
           />
 
           {loadingUpload && (
-            <div className="flex items-center justify-center gap-2 py-4 text-xs sm:text-sm font-semibold text-[#3B7BF6] dark:text-[#8BB4FF]">
+            <div className="flex items-center justify-center gap-2 py-4 text-xs sm:text-sm font-semibold text-accent">
               <Loader2 className="w-4 h-4 animate-spin" />
               <span>Extracting pages and building search index...</span>
             </div>
@@ -150,9 +150,9 @@ export const PdfQA = () => {
       ) : (
         <GlassCard variant="elevated" padding="p-0" className="flex flex-col overflow-hidden rounded-3xl min-h-[540px]">
           {/* DOCUMENT BAR */}
-          <div className="px-5 py-3 border-b border-line bg-surface-secondary/65 dark:bg-[#0B1020]/50 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+          <div className="px-5 py-3 border-b border-line bg-paper flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
             <div className="flex items-center gap-2 min-w-0">
-              <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+              <FileText className="w-4 h-4 text-accent flex-shrink-0" />
               <span className="font-bold text-ink truncate">{session.filename}</span>
               <Badge tone="emerald">{session.page_count} pages</Badge>
             </div>
@@ -169,7 +169,7 @@ export const PdfQA = () => {
                 }`}
               >
                 {msg.sender === 'bot' && (
-                  <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-xl bg-accent-soft border border-line text-accent flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Bot className="w-4 h-4" />
                   </div>
                 )}
@@ -177,16 +177,16 @@ export const PdfQA = () => {
                 <div
                   className={`max-w-xl rounded-2xl p-4 text-sm leading-relaxed ${
                     msg.sender === 'user'
-                      ? 'bg-gradient-to-r from-[#4F8CFF] to-[#6D6BFF] text-white rounded-tr-sm shadow-brand'
+                      ? 'bg-accent text-on-accent rounded-tr-sm shadow-brand'
                       : msg.isError
-                      ? 'bg-rose-50 border border-rose-200 text-rose-800 dark:bg-rose-500/15 dark:border-rose-500/30 dark:text-rose-200 rounded-tl-sm'
+                      ? 'bg-accent-soft border border-accent text-ink rounded-tl-sm'
                       : 'glass-subtle text-ink rounded-tl-sm'
                   }`}
                 >
                   <p className="whitespace-pre-line">{msg.text}</p>
                   {msg.citations && msg.citations.length > 0 && (
                     <div className="mt-3 pt-2.5 border-t border-line flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[11px] font-semibold text-ink-muted">Cited Pages:</span>
+                      <span className="text-[11px] font-semibold text-muted">Cited Pages:</span>
                       {msg.citations.map((p) => (
                         <Badge key={p} tone="emerald" className="font-mono">
                           Page {p}
@@ -197,7 +197,7 @@ export const PdfQA = () => {
                 </div>
 
                 {msg.sender === 'user' && (
-                  <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200 text-[#3B7BF6] dark:bg-[#4F8CFF]/15 dark:border-[#4F8CFF]/30 dark:text-[#4F8CFF] flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-xl bg-accent-soft border border-line text-accent flex items-center justify-center flex-shrink-0 mt-0.5">
                     <User className="w-4 h-4" />
                   </div>
                 )}
@@ -206,11 +206,11 @@ export const PdfQA = () => {
 
             {loadingAnswer && (
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-xl bg-accent-soft border border-line text-accent flex items-center justify-center flex-shrink-0 mt-0.5">
                   <Bot className="w-4 h-4" />
                 </div>
-                <div className="glass-subtle p-3.5 rounded-2xl rounded-tl-sm flex items-center gap-2 text-xs text-ink-muted">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-600 dark:text-emerald-400" />
+                <div className="glass-subtle p-3.5 rounded-2xl rounded-tl-sm flex items-center gap-2 text-xs text-muted">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-accent" />
                   <span>Searching document excerpts &amp; composing cited answer...</span>
                 </div>
               </div>
@@ -221,7 +221,7 @@ export const PdfQA = () => {
           {/* INPUT FORM */}
           <form
             onSubmit={handleAsk}
-            className="p-4 border-t border-line bg-surface-secondary/50 dark:bg-[#0B1020]/50"
+            className="p-4 border-t border-line bg-paper"
           >
             <div className="relative flex items-center">
               <input
@@ -236,7 +236,7 @@ export const PdfQA = () => {
                 type="submit"
                 disabled={!question.trim() || loadingAnswer}
                 aria-label="Send question"
-                className="absolute right-2 p-2 rounded-lg bg-gradient-to-r from-[#4F8CFF] to-[#6D6BFF] hover:from-[#3D7DF5] hover:to-[#5F5CF2] text-white disabled:opacity-40 transition-all shadow-glass-sm"
+                className="absolute right-2 p-2 rounded-lg bg-accent text-on-accent hover:opacity-90 disabled:opacity-40 transition-all shadow-glass-sm"
               >
                 <Send className="w-4 h-4" />
               </button>

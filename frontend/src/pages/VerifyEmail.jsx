@@ -42,19 +42,19 @@ export const VerifyEmail = () => {
         <GlassCard variant="elevated" padding="p-8" className="w-full max-w-md rounded-3xl text-center page-enter">
           {status === 'verifying' && (
             <div>
-              <Loader2 className="w-11 h-11 text-[#4F8CFF] animate-spin mx-auto mb-4" />
+              <Loader2 className="w-11 h-11 text-accent animate-spin mx-auto mb-4" />
               <h1 className="text-lg font-bold text-ink mb-2 font-display">Verifying Email...</h1>
-              <p className="text-xs sm:text-sm text-ink-muted">Validating your security verification token</p>
+              <p className="text-xs sm:text-sm text-muted">Validating your security verification token</p>
             </div>
           )}
 
           {status === 'success' && (
             <div>
-              <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
+              <div className="w-14 h-14 rounded-2xl bg-accent-soft border border-line text-accent flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h1 className="text-lg font-bold text-ink mb-2 font-display">Email Verified!</h1>
-              <p className="text-xs sm:text-sm text-ink-secondary mb-6">{message}</p>
+              <p className="text-xs sm:text-sm text-ink mb-6">{message}</p>
               <Link to="/login" className="btn-primary px-6 py-2.5 text-sm">
                 <span>Proceed to Sign In</span>
                 <ArrowRight className="w-4 h-4" />
@@ -64,7 +64,7 @@ export const VerifyEmail = () => {
 
           {status === 'error' && (
             <div>
-              <div className="w-14 h-14 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 dark:bg-rose-500/15 dark:border-rose-500/30 dark:text-rose-400 flex items-center justify-center mx-auto mb-4">
+              <div className="w-14 h-14 rounded-2xl bg-accent-soft border border-line text-accent flex items-center justify-center mx-auto mb-4">
                 <XCircle className="w-8 h-8" />
               </div>
               <h1 className="text-lg font-bold text-ink mb-2 font-display">Verification Failed</h1>

@@ -44,7 +44,7 @@ export const ForgotPassword = () => {
 
           {submitted ? (
             <div className="text-center py-4">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-400 flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-accent-soft border border-line text-accent flex items-center justify-center mx-auto mb-3">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <h2 className="text-base font-bold text-ink mb-2 font-display">Instructions Sent</h2>

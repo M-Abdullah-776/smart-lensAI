@@ -74,7 +74,7 @@ export const Profile = () => {
       {/* PROFILE IDENTITY SUMMARY */}
       <GlassCard padding="p-5" className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#4F8CFF] to-[#8B7CFF] text-white font-bold text-base flex items-center justify-center flex-shrink-0 shadow-brand">
+          <div className="w-12 h-12 rounded-2xl bg-accent text-on-accent font-bold text-base flex items-center justify-center flex-shrink-0 shadow-brand">
             {initials}
           </div>
           <div className="min-w-0">

@@ -123,8 +123,8 @@ export const YouTubeSummarizer = () => {
 
               {result.key_points_with_timestamps && result.key_points_with_timestamps.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-3 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#4F8CFF]" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted mb-3 flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-accent" />
                     <span>Timestamped Key Moments</span>
                   </h4>
                   <div className="space-y-2">
@@ -133,10 +133,10 @@ export const YouTubeSummarizer = () => {
                         key={idx}
                         className="flex items-start gap-3 p-3 rounded-xl glass-subtle"
                       >
-                        <span className="text-xs font-mono font-bold text-rose-700 bg-rose-50 border border-rose-200 dark:text-rose-300 dark:bg-rose-500/15 dark:border-rose-500/30 px-2 py-0.5 rounded-lg flex-shrink-0">
+                        <span className="text-xs font-mono font-bold text-accent bg-accent-soft border border-line px-2 py-0.5 rounded-lg flex-shrink-0">
                           {pt.timestamp}
                         </span>
-                        <span className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                        <span className="text-xs sm:text-sm text-ink leading-relaxed">
                           {pt.point}
                         </span>
                       </div>
@@ -147,13 +147,13 @@ export const YouTubeSummarizer = () => {
 
               {result.takeaways && result.takeaways.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-2.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted mb-2.5">
                     Core Takeaways
                   </h4>
                   <ul className="space-y-2.5">
                     {result.takeaways.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink-secondary">
-                        <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink">
+                        <CheckCircle className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}

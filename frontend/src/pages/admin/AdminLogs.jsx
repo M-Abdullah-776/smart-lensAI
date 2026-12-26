@@ -46,8 +46,8 @@ export const AdminLogs = () => {
           onClick={() => setTab('audit')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all border ${
             tab === 'audit'
-              ? 'bg-gradient-to-r from-[#4F8CFF] to-[#8B7CFF] text-white border-transparent shadow-brand'
-              : 'glass-panel text-ink-secondary hover:text-ink'
+              ? 'bg-accent text-on-accent border-accent shadow-brand'
+              : 'glass-panel text-muted hover:text-ink'
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
@@ -59,8 +59,8 @@ export const AdminLogs = () => {
           onClick={() => setTab('errors')}
           className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all border ${
             tab === 'errors'
-              ? 'bg-rose-600 text-white border-transparent shadow-sm'
-              : 'glass-panel text-ink-secondary hover:text-ink'
+              ? 'bg-accent text-on-accent border-accent shadow-brand'
+              : 'glass-panel text-muted hover:text-ink'
           }`}
         >
           <AlertTriangle className="w-4 h-4" />
@@ -82,7 +82,7 @@ export const AdminLogs = () => {
             {logs.map((item) => (
               <div
                 key={item.id}
-                className="p-4 sm:px-6 hover:bg-surface-secondary/50 dark:hover:bg-white/[0.03] flex flex-col sm:flex-row sm:items-start justify-between gap-3 transition-colors"
+                className="p-4 sm:px-6 hover:bg-paper flex flex-col sm:flex-row sm:items-start justify-between gap-3 transition-colors"
               >
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">

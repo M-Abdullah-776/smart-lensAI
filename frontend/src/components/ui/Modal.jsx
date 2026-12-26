@@ -19,7 +19,7 @@ export const Modal = ({ open, onClose, title, icon = null, actions = null, child
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1020]/65 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-paper/80 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -39,7 +39,7 @@ export const Modal = ({ open, onClose, title, icon = null, actions = null, child
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="p-2 rounded-xl text-ink-muted hover:text-ink hover:bg-[#EDF2FA] dark:hover:bg-white/10 transition-colors"
+              className="p-2 rounded-xl text-muted hover:text-ink hover:bg-paper transition-colors"
             >
               <X className="w-4 h-4" />
             </button>

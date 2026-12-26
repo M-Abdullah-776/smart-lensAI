@@ -8,32 +8,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: 'var(--bg-canvas)',
+        paper: 'var(--paper)',
+        canvas: 'var(--paper)',
+        background: 'var(--paper)',
         surface: {
-          DEFAULT: 'var(--bg-surface)',
-          secondary: 'var(--bg-surface-secondary)',
-          glass: 'var(--bg-glass)',
-          elevated: 'var(--bg-glass-elevated)',
+          DEFAULT: 'var(--surface)',
+          secondary: 'var(--surface)',
+          glass: 'var(--surface)',
+          elevated: 'var(--surface)',
         },
         ink: {
-          DEFAULT: 'var(--text-primary)',
-          secondary: 'var(--text-secondary)',
-          muted: 'var(--text-muted)',
+          DEFAULT: 'var(--ink)',
+          secondary: 'var(--ink)',
+          muted: 'var(--muted)',
         },
+        foreground: 'var(--ink)',
+        muted: 'var(--muted)',
         line: {
-          DEFAULT: 'var(--border-subtle)',
-          strong: 'var(--border-strong)',
+          DEFAULT: 'var(--line)',
+          strong: 'var(--line)',
         },
-        brand: {
-          blue: '#4F8CFF',
-          'blue-dark': '#3B74E8',
-          violet: '#8B7CFF',
-          'violet-dark': '#6E5CE6',
-          navy: '#0B1020',
-          'navy-2': '#111A2E',
+        accent: {
+          DEFAULT: 'var(--accent)',
+          soft: 'var(--accent-soft)',
         },
-        background: 'var(--bg-canvas)',
-        foreground: 'var(--text-primary)',
+        'on-accent': 'var(--on-accent)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -44,11 +43,11 @@ export default {
         '3xl': '1.375rem',
       },
       boxShadow: {
-        'glass-sm': 'var(--shadow-sm)',
-        'glass': 'var(--shadow-glass)',
-        'glass-lg': 'var(--shadow-glass-lg)',
-        'glass-hover': 'var(--shadow-glass-hover)',
-        'brand': '0 8px 24px -6px rgba(79, 140, 255, 0.35)',
+        'glass-sm': '0 1px 3px -1px var(--shadow)',
+        'glass': '0 8px 24px -16px var(--shadow)',
+        'glass-lg': '0 16px 40px -20px var(--shadow)',
+        'glass-hover': '0 14px 32px -16px var(--shadow)',
+        'brand': '0 8px 22px -12px var(--shadow)',
       },
       keyframes: {
         'fade-in-up': {

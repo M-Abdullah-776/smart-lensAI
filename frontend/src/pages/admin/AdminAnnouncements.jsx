@@ -119,7 +119,7 @@ export const AdminAnnouncements = () => {
                   <button
                     type="button"
                     onClick={() => handleDelete(item.id)}
-                    className="p-2 rounded-xl hover:bg-rose-50 text-ink-muted hover:text-rose-600 dark:hover:bg-rose-500/20 dark:hover:text-rose-400 transition-colors flex-shrink-0"
+                    className="p-2 rounded-xl hover:bg-accent-soft text-muted hover:text-accent transition-colors flex-shrink-0"
                     title="Remove Notice"
                     aria-label="Remove Notice"
                   >

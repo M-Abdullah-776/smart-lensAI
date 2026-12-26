@@ -3,19 +3,23 @@ import api from '../services/api';
 
 const applyThemeClass = (isDark) => {
   const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
   if (isDark) {
     root.classList.add('dark');
+    root.setAttribute('data-mode', 'dark');
     root.style.colorScheme = 'dark';
+    if (meta) meta.setAttribute('content', '#081212');
   } else {
     root.classList.remove('dark');
+    root.setAttribute('data-mode', 'light');
     root.style.colorScheme = 'light';
+    if (meta) meta.setAttribute('content', '#f7f9f7');
   }
-  // Clean up any legacy light-mode body class
   document.body.classList.remove('light-mode');
 };
 
 const savedTheme = localStorage.getItem('smartlens_theme');
-const initialDark = savedTheme ? savedTheme === 'dark' : true;
+const initialDark = savedTheme === 'dark';
 applyThemeClass(initialDark);
 
 export const useSettingsStore = create((set) => ({

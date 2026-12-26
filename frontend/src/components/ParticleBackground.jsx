@@ -26,10 +26,9 @@ export const ParticleBackground = () => {
     };
     window.addEventListener('resize', handleResize);
 
-    const blueRgb = darkMode ? '79, 140, 255' : '59, 123, 246';
-    const violetRgb = darkMode ? '139, 124, 255' : '116, 97, 232';
-    const lineMaxAlpha = darkMode ? 0.13 : 0.085;
-    const dotAlpha = darkMode ? 0.45 : 0.28;
+    const computed = getComputedStyle(document.documentElement);
+    const accentColor = computed.getPropertyValue('--accent').trim();
+    const lineColor = computed.getPropertyValue('--line').trim();
 
     const particleCount = Math.min(54, Math.floor(window.innerWidth / 28));
     const particles = [];
@@ -41,7 +40,7 @@ export const ParticleBackground = () => {
         vx: (Math.random() - 0.5) * 0.28,
         vy: (Math.random() - 0.5) * 0.28,
         radius: Math.random() * 1.3 + 0.7,
-        rgb: Math.random() > 0.45 ? blueRgb : violetRgb,
+        color: Math.random() > 0.45 ? accentColor : lineColor,
       });
     }
 
@@ -55,12 +54,15 @@ export const ParticleBackground = () => {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < 130) {
+            ctx.save();
+            ctx.globalAlpha = 0.25 * (1 - dist / 130);
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(${blueRgb}, ${lineMaxAlpha * (1 - dist / 130)})`;
+            ctx.strokeStyle = accentColor;
             ctx.lineWidth = 0.6;
             ctx.stroke();
+            ctx.restore();
           }
         }
       }
@@ -74,10 +76,13 @@ export const ParticleBackground = () => {
         if (p.y < 0) p.y = height;
         if (p.y > height) p.y = 0;
 
+        ctx.save();
+        ctx.globalAlpha = 0.35;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.rgb}, ${dotAlpha})`;
+        ctx.fillStyle = p.color;
         ctx.fill();
+        ctx.restore();
       }
 
       animationFrameId = requestAnimationFrame(render);

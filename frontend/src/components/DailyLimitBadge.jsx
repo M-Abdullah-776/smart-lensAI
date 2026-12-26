@@ -12,20 +12,14 @@ export const DailyLimitBadge = () => {
 
   return (
     <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl glass-panel text-xs">
-      <div className="w-6 h-6 rounded-lg bg-amber-50 border border-amber-200/80 dark:bg-amber-500/15 dark:border-amber-500/25 flex items-center justify-center">
-        <Zap className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+      <div className="w-6 h-6 rounded-lg bg-accent-soft border border-line flex items-center justify-center">
+        <Zap className="w-3.5 h-3.5 text-accent" />
       </div>
-      <span className="text-ink-muted font-medium">Daily Quota</span>
+      <span className="text-muted font-medium">Daily Quota</span>
       <span className="font-bold text-ink tabular-nums">{used} / {limit}</span>
-      <div className="w-16 h-1.5 rounded-full bg-surface-secondary dark:bg-white/10 overflow-hidden">
+      <div className="w-16 h-1.5 rounded-full bg-paper border border-line overflow-hidden">
         <div
-          className={`h-full rounded-full transition-all duration-500 ${
-            pct > 85
-              ? 'bg-rose-500'
-              : pct > 60
-              ? 'bg-amber-500'
-              : 'bg-gradient-to-r from-[#4F8CFF] to-[#8B7CFF]'
-          }`}
+          className="h-full rounded-full bg-accent transition-all duration-500"
           style={{ width: `${pct}%` }}
         />
       </div>

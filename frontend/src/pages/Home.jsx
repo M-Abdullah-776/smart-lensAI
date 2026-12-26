@@ -47,8 +47,8 @@ export const Home = () => {
       title: 'Document Analyzer',
       shortTitle: 'Documents',
       desc: 'Parse multi-page PDF, DOCX, and TXT files (up to 10MB) with scanned-PDF detection, executive synthesis, and topic tagging.',
-      icon: <FileText className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
-      iconBg: 'bg-blue-50 border-blue-200/90 dark:bg-[#4F8CFF]/15 dark:border-[#4F8CFF]/30',
+      icon: <FileText className="w-5 h-5 text-accent" />,
+      iconBg: 'bg-accent-soft border-line',
       link: '/document-analyzer',
       tag: 'PDF • DOCX • TXT',
       tone: 'blue',
@@ -58,8 +58,8 @@ export const Home = () => {
       title: 'PDF Interactive Q&A',
       shortTitle: 'PDF Q&A',
       desc: 'Multi-turn conversation over page-indexed PDFs powered by BM25 keyword retrieval and strict [Page X] factual citations.',
-      icon: <MessageSquare className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
-      iconBg: 'bg-emerald-50 border-emerald-200/90 dark:bg-emerald-500/15 dark:border-emerald-500/30',
+      icon: <MessageSquare className="w-5 h-5 text-accent" />,
+      iconBg: 'bg-accent-soft border-line',
       link: '/pdf-qa',
       tag: 'BM25 Page-Cited',
       tone: 'emerald',
@@ -69,8 +69,8 @@ export const Home = () => {
       title: 'Resume & Job Matcher',
       shortTitle: 'Resume ATS',
       desc: 'Deterministic ATS scoring (temperature 0.0) across Formatting, Keywords, Impact, and Completeness with role gap detection.',
-      icon: <FileCheck2 className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
-      iconBg: 'bg-amber-50 border-amber-200/90 dark:bg-amber-500/15 dark:border-amber-500/30',
+      icon: <FileCheck2 className="w-5 h-5 text-accent" />,
+      iconBg: 'bg-accent-soft border-line',
       link: '/resume-analyzer',
       tag: 'Deterministic ATS',
       tone: 'amber',
@@ -80,8 +80,8 @@ export const Home = () => {
       title: 'YouTube Summarizer',
       shortTitle: 'YouTube',
       desc: 'Extract transcripts from lectures, talks, and tutorials to generate structured overviews, timestamped moments, and takeaways.',
-      icon: <Youtube className="w-5 h-5 text-rose-600 dark:text-rose-400" />,
-      iconBg: 'bg-rose-50 border-rose-200/90 dark:bg-rose-500/15 dark:border-rose-500/30',
+      icon: <Youtube className="w-5 h-5 text-accent" />,
+      iconBg: 'bg-accent-soft border-line',
       link: '/youtube-summarizer',
       tag: 'Timestamped',
       tone: 'rose',
@@ -91,8 +91,8 @@ export const Home = () => {
       title: 'URL Content Analyzer',
       shortTitle: 'URL Scraper',
       desc: 'SSRF-protected live web fetcher that strips navigation clutter and ads via Trafilatura to synthesize clean executive briefs.',
-      icon: <Globe className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />,
-      iconBg: 'bg-cyan-50 border-cyan-200/90 dark:bg-cyan-500/15 dark:border-cyan-500/30',
+      icon: <Globe className="w-5 h-5 text-accent" />,
+      iconBg: 'bg-accent-soft border-line',
       link: '/url-analyzer',
       tag: 'SSRF-Protected',
       tone: 'cyan',
@@ -101,32 +101,32 @@ export const Home = () => {
 
   const capabilities = [
     {
-      icon: <Lock className="w-4 h-4 text-[#3B7BF6] dark:text-[#4F8CFF]" />,
+      icon: <Lock className="w-4 h-4 text-accent" />,
       title: 'Ephemeral In-Memory Processing',
       desc: 'Uploaded PDFs, DOCX files, and resumes are parsed strictly in memory and discarded immediately after analysis completes.',
     },
     {
-      icon: <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
+      icon: <ShieldCheck className="w-4 h-4 text-accent" />,
       title: 'SSRF-Hardened Web Ingestion',
       desc: 'Every URL is validated server-side against private IP ranges, localhost, and cloud metadata endpoints before fetching.',
     },
     {
-      icon: <FileSearch className="w-4 h-4 text-[#7461E8] dark:text-[#8B7CFF]" />,
+      icon: <FileSearch className="w-4 h-4 text-accent" />,
       title: 'Grounded Page Citations',
       desc: 'PDF Q&A pairs BM25 page retrieval with strict citation guardrails so answers trace directly back to verified pages.',
     },
     {
-      icon: <Gauge className="w-4 h-4 text-amber-600 dark:text-amber-400" />,
+      icon: <Gauge className="w-4 h-4 text-accent" />,
       title: 'Repeatable ATS Scoring',
       desc: 'Zero-temperature evaluation ensures identical resumes receive consistent, transparent four-pillar diagnostic scores.',
     },
     {
-      icon: <Layers className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />,
+      icon: <Layers className="w-4 h-4 text-accent" />,
       title: 'Multi-Provider AI Core',
       desc: 'Provider-agnostic FastAPI adapter supporting Gemini, OpenAI, and Anthropic with automatic retries and model fallbacks.',
     },
     {
-      icon: <Database className="w-4 h-4 text-rose-600 dark:text-rose-400" />,
+      icon: <Database className="w-4 h-4 text-accent" />,
       title: 'Searchable Archive & Export',
       desc: 'Filter past runs by engine, inspect full structured output in a single click, copy to clipboard, or export plain text reports.',
     },
@@ -140,14 +140,14 @@ export const Home = () => {
       <main className="relative z-10 flex-grow">
         {/* HERO SECTION */}
         <section className="pt-14 sm:pt-20 pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs font-semibold text-[#2B66D9] dark:text-[#8BB4FF] mb-7">
-            <Sparkles className="w-3.5 h-3.5 text-[#4F8CFF]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-soft border border-line text-xs font-semibold text-accent mb-7">
+            <Sparkles className="w-3.5 h-3.5 text-accent" />
             <span>Multi-Source AI Analysis Workspace • Five Production Engines</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-extrabold font-display tracking-tight leading-[1.08] text-ink max-w-4xl mx-auto mb-6">
             Turn Documents, Videos &amp; Web Pages into{' '}
-            <span className="bg-gradient-to-r from-[#3B7BF6] via-[#5E7BFF] to-[#8B7CFF] bg-clip-text text-transparent">
+            <span className="text-accent">
               Verified Intelligence
             </span>
           </h1>
@@ -196,18 +196,18 @@ export const Home = () => {
                 </p>
               </div>
               <div className="p-4 text-center">
-                <p className="text-2xl sm:text-3xl font-extrabold font-display text-[#3B7BF6] dark:text-[#4F8CFF] tabular-nums">
+                <p className="text-2xl sm:text-3xl font-extrabold font-display text-accent tabular-nums">
                   {stats.total_users}
                 </p>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted mt-1">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted mt-1">
                   Registered Active Accounts
                 </p>
               </div>
               <div className="p-4 text-center">
-                <p className="text-2xl sm:text-3xl font-extrabold font-display text-[#7461E8] dark:text-[#8B7CFF] tabular-nums">
+                <p className="text-2xl sm:text-3xl font-extrabold font-display text-accent tabular-nums">
                   {stats.tools_count} Engines
                 </p>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted mt-1">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted mt-1">
                   Unified Analysis Suite
                 </p>
               </div>
@@ -247,7 +247,7 @@ export const Home = () => {
                   <h3 className="text-lg font-bold text-ink mb-2 font-display">{tool.title}</h3>
                   <p className="text-sm text-ink-secondary leading-relaxed">{tool.desc}</p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-line flex items-center justify-between text-xs font-semibold text-[#3B7BF6] dark:text-[#4F8CFF]">
+                <div className="mt-6 pt-4 border-t border-line flex items-center justify-between text-xs font-semibold text-accent">
                   <span>Launch Engine</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -272,19 +272,19 @@ export const Home = () => {
             {[
               {
                 step: '01',
-                icon: <Cpu className="w-5 h-5 text-[#3B7BF6] dark:text-[#4F8CFF]" />,
+                icon: <Cpu className="w-5 h-5 text-accent" />,
                 title: 'Real Input Extraction',
                 desc: 'Raw byte parsing of PDF and DOCX files, live YouTube caption fetching, and SSRF-validated web extraction strip noise before AI sees a token.',
               },
               {
                 step: '02',
-                icon: <ShieldCheck className="w-5 h-5 text-[#7461E8] dark:text-[#8B7CFF]" />,
+                icon: <ShieldCheck className="w-5 h-5 text-accent" />,
                 title: 'Grounded Retrieval & Scoring',
                 desc: 'BM25 page retrieval grounds PDF Q&A citations while temperature-0 evaluation keeps ATS resume diagnostics consistent and repeatable.',
               },
               {
                 step: '03',
-                icon: <Clock className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
+                icon: <Clock className="w-5 h-5 text-accent" />,
                 title: 'Synthesize, Save & Purge',
                 desc: 'Structured results are saved to your personal searchable history for export while original uploaded files are discarded immediately from memory.',
               },
@@ -292,10 +292,10 @@ export const Home = () => {
               <GlassCard key={item.step} className="relative flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-11 h-11 rounded-2xl bg-surface-secondary dark:bg-white/5 border border-line flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-2xl bg-accent-soft border border-line flex items-center justify-center">
                       {item.icon}
                     </div>
-                    <span className="text-xs font-mono font-bold text-ink-muted">{item.step}</span>
+                    <span className="text-xs font-mono font-bold text-muted">{item.step}</span>
                   </div>
                   <h3 className="text-base font-bold text-ink mb-2 font-display">{item.title}</h3>
                   <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">{item.desc}</p>
@@ -319,44 +319,47 @@ export const Home = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {capabilities.map((cap) => (
-              <GlassCard key={cap.title} variant="subtle" padding="p-5">
-                <div className="w-9 h-9 rounded-xl bg-white dark:bg-[#111A2E] border border-line flex items-center justify-center mb-3.5 shadow-glass-sm">
+              <GlassCard key={cap.title} padding="p-5">
+                <div className="w-9 h-9 rounded-xl bg-accent-soft border border-line flex items-center justify-center mb-3.5 shadow-glass-sm">
                   {cap.icon}
                 </div>
                 <h3 className="text-sm font-bold text-ink mb-1.5 font-display">{cap.title}</h3>
-                <p className="text-xs text-ink-secondary leading-relaxed">{cap.desc}</p>
+                <p className="text-xs text-muted leading-relaxed">{cap.desc}</p>
               </GlassCard>
             ))}
           </div>
 
           {/* BOTTOM CTA CARD */}
-          <GlassCard variant="elevated" padding="p-8 sm:p-10" className="mt-14 rounded-3xl text-center">
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-ink mb-3">
+          <div className="mt-14 p-8 sm:p-10 rounded-3xl text-center bg-accent text-on-accent border border-accent shadow-glass-lg">
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-on-accent mb-3">
               Ready to analyze your next document or video?
             </h2>
-            <p className="text-sm text-ink-secondary max-w-xl mx-auto mb-7">
+            <p className="text-sm text-on-accent opacity-90 max-w-xl mx-auto mb-7">
               Create a free account to unlock all five engines, personal history archive, and one-click text exports.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 to={isAuthenticated ? '/dashboard' : '/register'}
-                className="btn-primary w-full sm:w-auto px-7 py-3 text-sm"
+                className="inline-flex items-center justify-center gap-2 font-semibold rounded-xl bg-on-accent text-accent hover:opacity-90 transition-opacity w-full sm:w-auto px-7 py-3 text-sm"
               >
                 <span>{isAuthenticated ? 'Go to Dashboard' : 'Create Free Account'}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               {!isAuthenticated && (
-                <Link to="/login" className="btn-secondary w-full sm:w-auto px-7 py-3 text-sm">
+                <Link
+                  to="/login"
+                  className="inline-flex items-center justify-center gap-2 font-semibold rounded-xl border border-on-accent text-on-accent hover:opacity-85 transition-opacity w-full sm:w-auto px-7 py-3 text-sm"
+                >
                   Sign In
                 </Link>
               )}
             </div>
-          </GlassCard>
+          </div>
         </section>
       </main>
 
       {/* PROFESSIONAL FOOTER */}
-      <footer className="relative z-10 border-t border-line bg-white/75 dark:bg-[#0B1020]/80 backdrop-blur-xl">
+      <footer className="relative z-10 border-t border-line bg-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-line">
             <div className="sm:col-span-2">

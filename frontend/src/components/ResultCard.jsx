@@ -29,7 +29,7 @@ export const ResultCard = ({ title, rawContent, children, isResume = false }) =>
     <GlassCard variant="elevated" className="w-full mt-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-line gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#4F8CFF]/15 to-[#8B7CFF]/15 border border-[#4F8CFF]/25 text-[#3B7BF6] dark:text-[#4F8CFF] flex items-center justify-center flex-shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-accent-soft border border-line text-accent flex items-center justify-center flex-shrink-0">
             <Sparkles className="w-4 h-4" />
           </div>
           <h3 className="text-base sm:text-lg font-bold text-ink font-display truncate">{title}</h3>
@@ -38,7 +38,7 @@ export const ResultCard = ({ title, rawContent, children, isResume = false }) =>
         <div className="flex items-center gap-2 flex-shrink-0">
           <Button variant="secondary" size="sm" onClick={handleCopy} title="Copy Output">
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Check className="w-3.5 h-3.5 text-accent" />
             ) : (
               <Copy className="w-3.5 h-3.5" />
             )}

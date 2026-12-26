@@ -90,8 +90,8 @@ export const UrlAnalyzer = () => {
                   className="w-full glass-input rounded-xl pl-11 pr-4 py-3 text-sm"
                 />
               </div>
-              <div className="flex items-center gap-2 mt-2 text-[11px] text-ink-muted">
-                <ShieldAlert className="w-3.5 h-3.5 text-[#3B7BF6] dark:text-[#4F8CFF] flex-shrink-0" />
+              <div className="flex items-center gap-2 mt-2 text-[11px] text-muted">
+                <ShieldAlert className="w-3.5 h-3.5 text-accent flex-shrink-0" />
                 <span>Protected by server-side SSRF validation (internal/private IPs strictly blocked).</span>
               </div>
             </div>
@@ -108,20 +108,20 @@ export const UrlAnalyzer = () => {
           {/* WEBPAGE METADATA BAR */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
             <GlassCard padding="p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">HTTP Status</p>
-              <p className="text-base font-extrabold text-emerald-600 dark:text-emerald-400 font-display mt-1">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">HTTP Status</p>
+              <p className="text-base font-extrabold text-accent font-display mt-1">
                 {result.status_code} OK
               </p>
             </GlassCard>
             <GlassCard padding="p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Word Count</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Word Count</p>
               <p className="text-base font-extrabold text-ink font-display mt-1 tabular-nums">
                 {result.word_count.toLocaleString()} words
               </p>
             </GlassCard>
             <GlassCard padding="p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Reading Time</p>
-              <p className="text-base font-extrabold text-[#3B7BF6] dark:text-[#4F8CFF] font-display mt-1">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Reading Time</p>
+              <p className="text-base font-extrabold text-accent font-display mt-1">
                 ~{result.reading_time_minutes} min
               </p>
             </GlassCard>
@@ -139,7 +139,7 @@ export const UrlAnalyzer = () => {
                   href={result.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-[#3B7BF6] hover:text-[#2B66D9] dark:text-[#4F8CFF] dark:hover:text-[#8BB4FF] inline-flex items-center gap-1 mt-1 font-mono max-w-full"
+                  className="text-xs text-accent hover:opacity-80 inline-flex items-center gap-1 mt-1 font-mono max-w-full"
                 >
                   <span className="truncate max-w-md">{result.url}</span>
                   <ExternalLink className="w-3 h-3 flex-shrink-0" />
@@ -162,8 +162,8 @@ export const UrlAnalyzer = () => {
                   </h4>
                   <ul className="space-y-2.5">
                     {result.key_points.map((pt, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink-secondary">
-                        <CheckCircle className="w-4 h-4 text-cyan-600 dark:text-cyan-400 flex-shrink-0 mt-0.5" />
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink">
+                        <CheckCircle className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </li>
                     ))}

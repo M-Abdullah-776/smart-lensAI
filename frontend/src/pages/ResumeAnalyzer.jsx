@@ -138,7 +138,7 @@ export const ResumeAnalyzer = () => {
                     cx="50"
                     cy="50"
                     r="40"
-                    className="stroke-slate-200 dark:stroke-slate-700/80"
+                    className="stroke-line"
                     strokeWidth="8"
                     fill="transparent"
                   />
@@ -146,7 +146,7 @@ export const ResumeAnalyzer = () => {
                     cx="50"
                     cy="50"
                     r="40"
-                    className="stroke-[#4F8CFF]"
+                    className="stroke-accent"
                     strokeWidth="8"
                     strokeDasharray={251.2}
                     strokeDashoffset={251.2 - (251.2 * result.overall_score) / 100}
@@ -158,17 +158,17 @@ export const ResumeAnalyzer = () => {
                   <span className="text-3xl font-extrabold text-ink font-display tabular-nums">
                     {result.overall_score}
                   </span>
-                  <span className="text-[10px] font-semibold text-ink-muted uppercase tracking-wider">
+                  <span className="text-[10px] font-semibold text-muted uppercase tracking-wider">
                     out of 100
                   </span>
                 </div>
               </div>
               <h3 className="text-sm font-bold text-ink mt-3 font-display">ATS Compatibility Score</h3>
-              <p className="text-[11px] text-ink-muted mt-1">Deterministic standard measurement</p>
+              <p className="text-[11px] text-muted mt-1">Deterministic standard measurement</p>
             </GlassCard>
 
             <GlassCard variant="elevated" className="md:col-span-2 flex flex-col justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-muted mb-4">
                 Four-Pillar Performance Breakdown
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -176,11 +176,11 @@ export const ResumeAnalyzer = () => {
                   <div key={key} className="space-y-1.5">
                     <div className="flex justify-between text-xs">
                       <span className="capitalize font-semibold text-ink">{key}</span>
-                      <span className="font-bold text-[#3B7BF6] dark:text-[#4F8CFF] tabular-nums">{val}%</span>
+                      <span className="font-bold text-accent tabular-nums">{val}%</span>
                     </div>
-                    <div className="w-full h-2 rounded-full bg-surface-secondary dark:bg-white/10 overflow-hidden">
+                    <div className="w-full h-2 rounded-full bg-paper border border-line overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-[#4F8CFF] to-[#8B7CFF] rounded-full transition-all duration-500"
+                        className="h-full bg-accent rounded-full transition-all duration-500"
                         style={{ width: `${val}%` }}
                       />
                     </div>
@@ -191,7 +191,7 @@ export const ResumeAnalyzer = () => {
               {result.job_match && (
                 <div className="mt-5 pt-4 border-t border-line flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Briefcase className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+                    <Briefcase className="w-4 h-4 text-accent" />
                     <span className="text-xs font-semibold text-ink">Job Description Match:</span>
                   </div>
                   <Badge tone="cyan" className="font-mono text-xs">
@@ -206,14 +206,14 @@ export const ResumeAnalyzer = () => {
             <div className="space-y-6">
               {result.strengths && result.strengths.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2.5 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-accent mb-2.5 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Candidate Strengths</span>
                   </h4>
                   <ul className="space-y-2">
                     {result.strengths.map((s, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink-secondary">
-                        <span className="text-emerald-600 dark:text-emerald-400 font-bold">•</span>
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink">
+                        <span className="text-accent font-bold">•</span>
                         <span>{s}</span>
                       </li>
                     ))}
@@ -223,14 +223,14 @@ export const ResumeAnalyzer = () => {
 
               {result.weaknesses && result.weaknesses.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400 mb-2.5 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-accent mb-2.5 flex items-center gap-1.5">
                     <XCircle className="w-3.5 h-3.5" />
                     <span>Areas for Improvement</span>
                   </h4>
                   <ul className="space-y-2">
                     {result.weaknesses.map((w, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink-secondary">
-                        <span className="text-rose-600 dark:text-rose-400 font-bold">•</span>
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink">
+                        <span className="text-accent font-bold">•</span>
                         <span>{w}</span>
                       </li>
                     ))}
@@ -240,14 +240,14 @@ export const ResumeAnalyzer = () => {
 
               {result.suggestions && result.suggestions.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-2.5 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-accent mb-2.5 flex items-center gap-1.5">
                     <Lightbulb className="w-3.5 h-3.5" />
                     <span>Actionable Rewrite Suggestions</span>
                   </h4>
                   <ul className="space-y-2">
                     {result.suggestions.map((sg, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink-secondary">
-                        <span className="text-amber-600 dark:text-amber-400 font-bold">•</span>
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink">
+                        <span className="text-accent font-bold">•</span>
                         <span>{sg}</span>
                       </li>
                     ))}
@@ -257,7 +257,7 @@ export const ResumeAnalyzer = () => {
 
               {result.job_match && (
                 <div className="p-4 rounded-2xl glass-subtle space-y-3">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-accent flex items-center gap-1.5">
                     <Briefcase className="w-3.5 h-3.5" />
                     <span>Target Role Alignment</span>
                   </h4>

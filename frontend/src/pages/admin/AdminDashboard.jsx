@@ -63,37 +63,37 @@ export const AdminDashboard = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <GlassCard padding="p-5">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-ink-muted font-semibold uppercase tracking-wider">Registered Users</p>
-                <Users className="w-4 h-4 text-[#4F8CFF]" />
+                <p className="text-xs text-muted font-semibold uppercase tracking-wider">Registered Users</p>
+                <Users className="w-4 h-4 text-accent" />
               </div>
               <p className="text-3xl font-extrabold text-ink mt-2 font-display tabular-nums">
                 {stats.total_users}
               </p>
-              <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1 font-semibold">
+              <p className="text-xs text-accent mt-1 font-semibold">
                 {stats.active_users} active accounts
               </p>
             </GlassCard>
 
             <GlassCard padding="p-5">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-ink-muted font-semibold uppercase tracking-wider">Total AI Runs</p>
-                <Activity className="w-4 h-4 text-[#8B7CFF]" />
+                <p className="text-xs text-muted font-semibold uppercase tracking-wider">Total AI Runs</p>
+                <Activity className="w-4 h-4 text-accent" />
               </div>
               <p className="text-3xl font-extrabold text-ink mt-2 font-display tabular-nums">
                 {stats.total_analyses}
               </p>
-              <p className="text-xs text-ink-muted mt-1">Measured across all 5 engines</p>
+              <p className="text-xs text-muted mt-1">Measured across all 5 engines</p>
             </GlassCard>
 
             <GlassCard padding="p-5">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-ink-muted font-semibold uppercase tracking-wider">Daily User Quota</p>
-                <Sliders className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+                <p className="text-xs text-muted font-semibold uppercase tracking-wider">Daily User Quota</p>
+                <Sliders className="w-4 h-4 text-accent" />
               </div>
-              <p className="text-3xl font-extrabold text-[#3B7BF6] dark:text-[#4F8CFF] mt-2 font-display tabular-nums">
+              <p className="text-3xl font-extrabold text-accent mt-2 font-display tabular-nums">
                 {settings?.daily_ai_request_limit || 50}
               </p>
-              <p className="text-xs text-ink-muted mt-1">Configurable via System Settings</p>
+              <p className="text-xs text-muted mt-1">Configurable via System Settings</p>
             </GlassCard>
           </div>
 
@@ -112,11 +112,11 @@ export const AdminDashboard = () => {
                         <span className="capitalize font-semibold text-ink">
                           {tool.replace('_', ' ')}
                         </span>
-                        <span className="font-mono text-ink-muted tabular-nums">{count} runs</span>
+                        <span className="font-mono text-muted tabular-nums">{count} runs</span>
                       </div>
-                      <div className="w-full h-2 rounded-full bg-surface-secondary dark:bg-white/10 overflow-hidden">
+                      <div className="w-full h-2 rounded-full bg-paper border border-line overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-[#4F8CFF] to-[#8B7CFF] rounded-full transition-all duration-500"
+                          className="h-full bg-accent rounded-full transition-all duration-500"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -130,7 +130,7 @@ export const AdminDashboard = () => {
               <h2 className="text-sm font-bold text-ink mb-1.5 font-display">
                 Tool Availability Controls
               </h2>
-              <p className="text-xs text-ink-muted mb-4">
+              <p className="text-xs text-muted mb-4">
                 Disabling a tool renders it locked or inaccessible for standard users (FR-02-005).
               </p>
               <div className="divide-y divide-line">
@@ -145,8 +145,8 @@ export const AdminDashboard = () => {
                         onClick={() => handleToggleTool(toolKey, isEnabled)}
                         className={`px-3.5 py-1 rounded-full text-[11px] font-semibold transition-all border ${
                           isEnabled
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
-                            : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30'
+                            ? 'bg-accent text-on-accent border-accent'
+                            : 'bg-paper text-muted border-line'
                         }`}
                       >
                         {isEnabled ? 'Enabled' : 'Disabled'}

@@ -62,8 +62,8 @@ export const Dashboard = () => {
     {
       title: 'Document Analyzer',
       desc: 'Summarize contracts, research papers, and reports in PDF, DOCX, or TXT.',
-      icon: <FileText className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
-      iconBg: 'bg-blue-50 border-blue-200/90 dark:bg-[#4F8CFF]/15 dark:border-[#4F8CFF]/30',
+      icon: <FileText className="w-5 h-5 text-accent" />,
+      iconBg: 'bg-accent-soft border-line',
       link: '/document-analyzer',
       tag: 'PDF • DOCX • TXT',
       tone: 'blue',
@@ -71,8 +71,8 @@ export const Dashboard = () => {
     {
       title: 'YouTube Summarizer',
       desc: 'Extract video transcripts for structured summaries and timestamped highlights.',
-      icon: <Youtube className="w-5 h-5 text-rose-600 dark:text-rose-400" />,
-      iconBg: 'bg-rose-50 border-rose-200/90 dark:bg-rose-500/15 dark:border-rose-500/30',
+      icon: <Youtube className="w-5 h-5 text-accent" />,
+      iconBg: 'bg-accent-soft border-line',
       link: '/youtube-summarizer',
       tag: 'Timestamped',
       tone: 'rose',
@@ -80,8 +80,8 @@ export const Dashboard = () => {
     {
       title: 'PDF Question & Answer',
       desc: 'Ask multi-turn questions over any uploaded PDF with verifiable page citations.',
-      icon: <MessageSquare className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
-      iconBg: 'bg-emerald-50 border-emerald-200/90 dark:bg-emerald-500/15 dark:border-emerald-500/30',
+      icon: <MessageSquare className="w-5 h-5 text-accent" />,
+      iconBg: 'bg-accent-soft border-line',
       link: '/pdf-qa',
       tag: 'BM25 Grounded',
       tone: 'emerald',
@@ -89,8 +89,8 @@ export const Dashboard = () => {
     {
       title: 'Resume Analyzer',
       desc: 'Deterministic four-pillar ATS scoring and optional job-description alignment.',
-      icon: <FileCheck2 className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
-      iconBg: 'bg-amber-50 border-amber-200/90 dark:bg-amber-500/15 dark:border-amber-500/30',
+      icon: <FileCheck2 className="w-5 h-5 text-accent" />,
+      iconBg: 'bg-accent-soft border-line',
       link: '/resume-analyzer',
       tag: 'Temp-0 ATS',
       tone: 'amber',
@@ -98,8 +98,8 @@ export const Dashboard = () => {
     {
       title: 'URL Content Analyzer',
       desc: 'SSRF-protected web scraping that removes clutter to produce executive briefs.',
-      icon: <Globe className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />,
-      iconBg: 'bg-cyan-50 border-cyan-200/90 dark:bg-cyan-500/15 dark:border-cyan-500/30',
+      icon: <Globe className="w-5 h-5 text-accent" />,
+      iconBg: 'bg-accent-soft border-line',
       link: '/url-analyzer',
       tag: 'SSRF-Safe',
       tone: 'cyan',
@@ -136,45 +136,45 @@ export const Dashboard = () => {
       {/* REAL WORKSPACE METRICS */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <GlassCard padding="p-4 sm:p-5">
-          <div className="flex items-center justify-between text-ink-muted mb-2">
+          <div className="flex items-center justify-between text-muted mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Saved Analyses</span>
-            <HistoryIcon className="w-4 h-4 text-[#4F8CFF]" />
+            <HistoryIcon className="w-4 h-4 text-accent" />
           </div>
           <p className="text-2xl font-extrabold font-display text-ink tabular-nums">
             {loadingHistory ? '—' : totalHistory}
           </p>
-          <p className="text-[11px] text-ink-muted mt-0.5">In personal archive</p>
+          <p className="text-[11px] text-muted mt-0.5">In personal archive</p>
         </GlassCard>
 
         <GlassCard padding="p-4 sm:p-5">
-          <div className="flex items-center justify-between text-ink-muted mb-2">
+          <div className="flex items-center justify-between text-muted mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Quota Remaining</span>
-            <Zap className="w-4 h-4 text-amber-500" />
+            <Zap className="w-4 h-4 text-accent" />
           </div>
           <p className="text-2xl font-extrabold font-display text-ink tabular-nums">
             {remainingToday}
           </p>
-          <p className="text-[11px] text-ink-muted mt-0.5">{usedToday} of {dailyCap} used today</p>
+          <p className="text-[11px] text-muted mt-0.5">{usedToday} of {dailyCap} used today</p>
         </GlassCard>
 
         <GlassCard padding="p-4 sm:p-5">
-          <div className="flex items-center justify-between text-ink-muted mb-2">
+          <div className="flex items-center justify-between text-muted mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Active Engines</span>
-            <Layers className="w-4 h-4 text-[#8B7CFF]" />
+            <Layers className="w-4 h-4 text-accent" />
           </div>
           <p className="text-2xl font-extrabold font-display text-ink">5</p>
-          <p className="text-[11px] text-ink-muted mt-0.5">Docs, Video, Q&amp;A, ATS, URL</p>
+          <p className="text-[11px] text-muted mt-0.5">Docs, Video, Q&amp;A, ATS, URL</p>
         </GlassCard>
 
         <GlassCard padding="p-4 sm:p-5">
-          <div className="flex items-center justify-between text-ink-muted mb-2">
+          <div className="flex items-center justify-between text-muted mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Account Role</span>
-            <ShieldCheck className="w-4 h-4 text-emerald-500" />
+            <ShieldCheck className="w-4 h-4 text-accent" />
           </div>
           <p className="text-2xl font-extrabold font-display text-ink capitalize">
             {user?.role || 'Member'}
           </p>
-          <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+          <p className="text-[11px] text-accent font-semibold mt-0.5">
             {user?.is_verified === false ? 'Verification pending' : 'Active session'}
           </p>
         </GlassCard>
@@ -183,13 +183,13 @@ export const Dashboard = () => {
       {/* 5 TOOL CARDS */}
       <section className="mb-9">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-ink-muted flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-[#4F8CFF]" />
+          <h2 className="text-xs font-bold uppercase tracking-widest text-muted flex items-center gap-2">
+            <Sparkles className="w-3.5 h-3.5 text-accent" />
             <span>Analysis Workspace</span>
           </h2>
           <Link
             to="/history"
-            className="text-xs font-semibold text-[#3B7BF6] hover:text-[#2B66D9] dark:text-[#4F8CFF] dark:hover:text-[#8BB4FF] inline-flex items-center gap-1"
+            className="text-xs font-semibold text-accent hover:opacity-80 inline-flex items-center gap-1"
           >
             <span>Browse Archive</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -211,9 +211,9 @@ export const Dashboard = () => {
                   <Badge tone={tool.tone}>{tool.tag}</Badge>
                 </div>
                 <h3 className="text-base font-bold text-ink mb-1.5 font-display">{tool.title}</h3>
-                <p className="text-xs text-ink-secondary leading-relaxed">{tool.desc}</p>
+                <p className="text-xs text-muted leading-relaxed">{tool.desc}</p>
               </div>
-              <div className="mt-5 pt-3.5 border-t border-line flex items-center justify-between text-xs font-semibold text-[#3B7BF6] dark:text-[#4F8CFF]">
+              <div className="mt-5 pt-3.5 border-t border-line flex items-center justify-between text-xs font-semibold text-accent">
                 <span>Open Tool</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -226,12 +226,12 @@ export const Dashboard = () => {
       <GlassCard padding="p-0" className="overflow-hidden">
         <div className="px-6 py-4 border-b border-line flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#4F8CFF]" />
+            <Clock className="w-4 h-4 text-accent" />
             <h2 className="text-base font-bold text-ink font-display">Recent Activity</h2>
           </div>
           <Link
             to="/history"
-            className="text-xs font-semibold text-[#3B7BF6] hover:text-[#2B66D9] dark:text-[#4F8CFF] dark:hover:text-[#8BB4FF] inline-flex items-center gap-1"
+            className="text-xs font-semibold text-accent hover:opacity-80 inline-flex items-center gap-1"
           >
             <span>View All</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -265,7 +265,7 @@ export const Dashboard = () => {
               return (
                 <div
                   key={item.id}
-                  className="px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-surface-secondary/50 dark:hover:bg-white/[0.03] transition-colors"
+                  className="px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-paper transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <Badge tone={meta.tone} className="flex-shrink-0">{meta.label}</Badge>

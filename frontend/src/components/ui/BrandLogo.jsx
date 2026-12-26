@@ -22,7 +22,7 @@ export const BrandLogo = ({ size = 'md', showWordmark = true, className = '' }) 
   return (
     <span className={`inline-flex items-center gap-2 sm:gap-2.5 select-none whitespace-nowrap flex-shrink-0 ${className}`}>
       <span
-        className={`${boxSizes[size]} bg-gradient-to-br from-[#4F8CFF] via-[#5E7BFF] to-[#8B7CFF] flex items-center justify-center text-white shadow-brand ring-1 ring-white/25 flex-shrink-0`}
+        className={`${boxSizes[size]} bg-accent flex items-center justify-center text-on-accent shadow-brand ring-1 ring-line flex-shrink-0`}
       >
         <svg
           className={iconSizes[size]}
@@ -43,7 +43,7 @@ export const BrandLogo = ({ size = 'md', showWordmark = true, className = '' }) 
       {showWordmark && (
         <span className={`${textSizes[size]} font-extrabold font-display tracking-tight text-ink`}>
           SmartLens{' '}
-          <span className="bg-gradient-to-r from-[#3B7BF6] to-[#7461E8] dark:from-[#4F8CFF] dark:to-[#8B7CFF] bg-clip-text text-transparent">
+          <span className="text-accent">
             AI
           </span>
         </span>

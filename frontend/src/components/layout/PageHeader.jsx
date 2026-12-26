@@ -1,12 +1,12 @@
 import React from 'react';
 
 const iconTones = {
-  blue: 'bg-blue-50 border-blue-200/90 text-[#3B7BF6] dark:bg-[#4F8CFF]/15 dark:border-[#4F8CFF]/30 dark:text-[#4F8CFF]',
-  violet: 'bg-violet-50 border-violet-200/90 text-[#7461E8] dark:bg-[#8B7CFF]/15 dark:border-[#8B7CFF]/30 dark:text-[#8B7CFF]',
-  emerald: 'bg-emerald-50 border-emerald-200/90 text-emerald-600 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-400',
-  amber: 'bg-amber-50 border-amber-200/90 text-amber-600 dark:bg-amber-500/15 dark:border-amber-500/30 dark:text-amber-400',
-  rose: 'bg-rose-50 border-rose-200/90 text-rose-600 dark:bg-rose-500/15 dark:border-rose-500/30 dark:text-rose-400',
-  cyan: 'bg-cyan-50 border-cyan-200/90 text-cyan-600 dark:bg-cyan-500/15 dark:border-cyan-500/30 dark:text-cyan-400',
+  blue: 'bg-accent-soft border-line text-accent',
+  violet: 'bg-accent-soft border-line text-accent',
+  emerald: 'bg-accent-soft border-line text-accent',
+  amber: 'bg-accent-soft border-line text-accent',
+  rose: 'bg-accent-soft border-line text-accent',
+  cyan: 'bg-accent-soft border-line text-accent',
 };
 
 export const PageHeader = ({ icon, tone = 'blue', title, description, right = null }) => {

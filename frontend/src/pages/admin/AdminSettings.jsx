@@ -148,8 +148,8 @@ export const AdminSettings = () => {
                       onClick={() => handleToggle(key)}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
                         val
-                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
-                          : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30'
+                          ? 'bg-accent text-on-accent border-accent'
+                          : 'bg-paper text-muted border-line'
                       }`}
                     >
                       {val ? 'Enabled' : 'Disabled'}

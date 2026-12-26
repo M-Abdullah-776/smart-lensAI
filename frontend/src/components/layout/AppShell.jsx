@@ -26,7 +26,7 @@ export const AppShell = ({ children, maxWidth = 'max-w-6xl', showAnnouncement = 
             aria-modal="true"
           >
             <div
-              className="fixed inset-0 bg-[#0B1020]/60 backdrop-blur-sm"
+              className="fixed inset-0 bg-paper/80 backdrop-blur-sm"
               onClick={() => setMobileNavOpen(false)}
             />
             <div className="relative z-10 w-72 max-w-[85vw] h-full">

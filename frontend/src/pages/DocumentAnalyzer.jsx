@@ -95,22 +95,22 @@ export const DocumentAnalyzer = () => {
 
           {/* OPTIONS */}
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 border-t border-line">
-            <label className="flex items-center gap-2.5 cursor-pointer text-xs sm:text-sm font-medium text-ink-secondary">
+            <label className="flex items-center gap-2.5 cursor-pointer text-xs sm:text-sm font-medium text-ink">
               <input
                 type="checkbox"
                 checked={keyPoints}
                 onChange={(e) => setKeyPoints(e.target.checked)}
-                className="rounded border-line-strong text-[#4F8CFF] focus:ring-[#4F8CFF]"
+                className="rounded border-line accent-accent"
               />
               <span>Extract Bulleted Key Points</span>
             </label>
 
-            <label className="flex items-center gap-2.5 cursor-pointer text-xs sm:text-sm font-medium text-ink-secondary">
+            <label className="flex items-center gap-2.5 cursor-pointer text-xs sm:text-sm font-medium text-ink">
               <input
                 type="checkbox"
                 checked={detailed}
                 onChange={(e) => setDetailed(e.target.checked)}
-                className="rounded border-line-strong text-[#4F8CFF] focus:ring-[#4F8CFF]"
+                className="rounded border-line accent-accent"
               />
               <span>Detailed Executive Synthesis</span>
             </label>
@@ -145,8 +145,8 @@ export const DocumentAnalyzer = () => {
               </p>
             </GlassCard>
             <GlassCard padding="p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Pages</p>
-              <p className="text-lg font-extrabold text-[#3B7BF6] dark:text-[#4F8CFF] font-display mt-1 tabular-nums">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Pages</p>
+              <p className="text-lg font-extrabold text-accent font-display mt-1 tabular-nums">
                 {result.page_count} pages
               </p>
             </GlassCard>
@@ -174,8 +174,8 @@ export const DocumentAnalyzer = () => {
                   </h4>
                   <ul className="space-y-2.5">
                     {result.key_points.map((pt, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink-secondary">
-                        <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-ink">
+                        <CheckCircle className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </li>
                     ))}
