@@ -34,7 +34,7 @@ services:
       - ALGORITHM=HS256
       - AI_PROVIDER=gemini
       - AI_API_KEY=${AI_API_KEY:-}
-      - AI_MODEL=gemini-1.5-pro
+      - AI_MODEL=gemini-2.5-flash
       - ADMIN_EMAIL=admin@smartlens.ai
       - ADMIN_PASSWORD=Admin@12345
       - EMAIL_VERIFICATION=false
