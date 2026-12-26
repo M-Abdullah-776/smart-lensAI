@@ -5,7 +5,7 @@ import logging
 from urllib.parse import urlparse
 import httpx
 import json
-from typing import Dict, Any, Tuple
+from typing import Dict, Any, Tuple, Optional
 from app.services.ai_service import ai_service
 from app.utils.responses import SmartLensException, AI_DISCLAIMER
 
@@ -219,15 +219,43 @@ def extract_main_text(html: str, url: str) -> Tuple[str, str, str]:
 
     return text, title, language
 
-async def analyze_url_content(url: str) -> Dict[str, Any]:
-    html, final_url, status_code = await fetch_web_page(url)
-    text, title, lang = extract_main_text(html, final_url)
+async def analyze_url_content(
+    url: str,
+    raw_text: Optional[str] = None,
+    custom_title: Optional[str] = None
+) -> Dict[str, Any]:
+    if raw_text and raw_text.strip():
+        text = raw_text.strip()
+        if len(text.split()) < 15:
+            raise SmartLensException(
+                400,
+                "Please paste at least 15 words of article text so SmartLens AI can synthesize a meaningful brief."
+            )
+        clean_url = (url or "").strip()
+        parsed = urlparse(clean_url) if clean_url else None
+        final_url = clean_url if (parsed and parsed.scheme in ("http", "https")) else ""
+        domain = (parsed.hostname or "Pasted Text") if final_url else "Pasted Text"
+        if custom_title and custom_title.strip():
+            title = custom_title.strip()
+        elif final_url and parsed and parsed.path and parsed.path.strip("/"):
+            slug = parsed.path.strip("/").split("/")[-1].replace("-", " ").replace("_", " ").strip()
+            title = slug.title() if len(slug) > 3 else domain
+        else:
+            first_line = text.splitlines()[0].strip()
+            title = first_line[:90] if first_line else "Pasted Article"
+        lang = "en"
+        status_code = 200
+    else:
+        if not url or not url.strip():
+            raise SmartLensException(400, "Please provide a valid webpage URL or paste the article text.")
+        html, final_url, status_code = await fetch_web_page(url)
+        text, title, lang = extract_main_text(html, final_url)
+        domain = urlparse(final_url).hostname or ""
 
     words = text.split()
     word_count = len(words)
     # Average reading speed is 238 words per minute
     reading_time_minutes = max(1, round(word_count / 238))
-    domain = urlparse(final_url).hostname or ""
 
     # Feed up to 60,000 characters (~10,000 words) for full article coverage
     text_sample = text[:60000]
